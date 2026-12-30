@@ -1,0 +1,60 @@
+# Transform for MSPM33 UNICOMM_UART (extracted from UC12_UART)
+transforms:
+  - !DeleteFieldsets
+    from: .*
+    useless: true
+  - !DeleteUselessEnums
+  - !DeleteEnumsWithVariants
+    variants:
+      0: CLR
+      1: SET
+  - !DeleteEnumsWithVariants
+    variants:
+      0: CLEARED
+      1: SET
+  - !DeleteEnumsWithVariants
+    variants:
+      0: STOP
+      1: RUN
+  - !DeleteEnumsWithVariants
+    variants:
+      0: NOP
+      1: ASSERT
+  - !DeleteEnumsWithVariants
+    variants:
+      0: NORES
+      1: RESET
+  - !DeleteEnumsWithVariants
+    variants:
+      0: NOP
+      1: CLR
+  - !RenameRegisters
+    block: .*
+    from: UC12_UART_(.+)
+    to: $1
+  - !RenameFields
+    fieldset: .*
+    from: UC12_UART_(.+)
+    to: $1
+  - !Rename
+    type: All
+    from: UC12_UART_(.+)
+    to: $1
+  - !Rename
+    type: Block
+    from: ^UC12_UART$
+    to: UNICOMM_UART
+  - !DeleteEnumVariants
+    enum: ^RATIO$
+    from: ^DIV_BY_6[1-4]$
+  - !AddFields
+    fieldset: ^CLKSEL$
+    fields:
+    - name: LFCLK_SEL
+      description: Selects LFCLK as clock source if enabled.
+      bit_offset: 1
+      bit_size: 1
+    - name: MFCLK_SEL
+      description: Selects MFCLK as clock source if enabled.
+      bit_offset: 2
+      bit_size: 1

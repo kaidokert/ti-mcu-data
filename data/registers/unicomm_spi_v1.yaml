@@ -162,6 +162,14 @@ fieldset/CLKDIV:
 fieldset/CLKSEL:
   description: Clock Select for Ultra Low Power peripherals.
   fields:
+  - name: LFCLK_SEL
+    description: Selects LFCLK as clock source if enabled.
+    bit_offset: 1
+    bit_size: 1
+  - name: MFCLK_SEL
+    description: Selects MFCLK as clock source if enabled.
+    bit_offset: 2
+    bit_size: 1
   - name: BUSCLK_SEL
     description: Selects buscclk as clock source if enabled.
     bit_offset: 3

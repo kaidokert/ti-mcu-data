@@ -76,7 +76,7 @@ impl Header {
         // The Cortex-M0 only has 32 IRQs. This means that "interrupt groups" need to be resolved
         // for truly handling IRQs.
         let irq_numbers = Self::get_irq_numbers(chip_name, &content)?;
-        let nvic_prio_bits = Self::get_nvic_prio_bits(&content);
+        let nvic_prio_bits = Self::get_nvic_prio_bits(chip_name, &content)?;
 
         Ok(Self {
             peripheral_addresses,
@@ -85,7 +85,7 @@ impl Header {
         })
     }
 
-    fn get_nvic_prio_bits(content: &str) -> u8 {
+    fn get_nvic_prio_bits(chip_name: &str, content: &str) -> anyhow::Result<u8> {
         static PRIO_BITS: LazyLock<Regex> = LazyLock::new(|| {
             Regex::new(
                 r"(?m)^#define\s+__NVIC_PRIO_BITS\s+(?:0x(?<hex>[0-9A-Fa-f]+)|(?<dec>\d+))U?",
@@ -93,18 +93,23 @@ impl Header {
             .unwrap()
         });
 
-        PRIO_BITS
-            .captures(content)
-            .and_then(|c| {
-                if let Some(hex) = c.name("hex") {
-                    u8::from_str_radix(hex.as_str(), 16).ok()
-                } else if let Some(dec) = c.name("dec") {
-                    dec.as_str().parse::<u8>().ok()
-                } else {
-                    None
-                }
-            })
-            .unwrap_or(2)
+        let captures = PRIO_BITS.captures(content).context(format!(
+            "{chip_name}: missing #define __NVIC_PRIO_BITS in header"
+        ))?;
+
+        if let Some(hex) = captures.name("hex") {
+            u8::from_str_radix(hex.as_str(), 16).context(format!(
+                "{chip_name}: invalid hex __NVIC_PRIO_BITS value: {}",
+                hex.as_str()
+            ))
+        } else if let Some(dec) = captures.name("dec") {
+            dec.as_str().parse::<u8>().context(format!(
+                "{chip_name}: invalid decimal __NVIC_PRIO_BITS value: {}",
+                dec.as_str()
+            ))
+        } else {
+            anyhow::bail!("{chip_name}: failed to parse __NVIC_PRIO_BITS")
+        }
     }
 
     fn get_peripheral_addresses(

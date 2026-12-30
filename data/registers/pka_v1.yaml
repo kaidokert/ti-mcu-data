@@ -694,6 +694,10 @@ fieldset/PWREN:
     description: Enable the power.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: PWREN_KEY
 fieldset/RSTCTL:
   description: Reset Control.
   fields:
@@ -705,6 +709,10 @@ fieldset/RSTCTL:
     description: Clear the RESETSTKY bit in the STAT register.
     bit_offset: 1
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: RSTCTL_KEY
 fieldset/STAT:
   description: Status Register.
   fields:
@@ -712,3 +720,13 @@ fieldset/STAT:
     description: This bit indicates, if the peripheral was reset, since this bit was cleared by RESETSTKYCLR in the RSTCTL register.
     bit_offset: 16
     bit_size: 1
+enum/PWREN_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 38
+enum/RSTCTL_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 177

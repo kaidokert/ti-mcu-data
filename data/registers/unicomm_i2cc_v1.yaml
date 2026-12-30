@@ -193,6 +193,10 @@ fieldset/CLKDIV:
 fieldset/CLKSEL:
   description: Clock Select for Ultra Low Power peripherals.
   fields:
+  - name: MFCLK_SEL
+    description: Selects MFCLK as clock source if enabled.
+    bit_offset: 2
+    bit_size: 1
   - name: BUSCLK_SEL
     description: Selects BUS CLK as clock source if enabled.
     bit_offset: 3
@@ -558,6 +562,10 @@ fieldset/DMA_TRIG1_RIS:
 fieldset/GFCTL:
   description: I2C Glitch Filter Control.
   fields:
+  - name: DGFSEL
+    description: Digital Glitch Suppression Pulse Width (UC13 instances).
+    bit_offset: 0
+    bit_size: 3
   - name: AGFEN
     description: Analog Glitch Suppression Enable.
     bit_offset: 8

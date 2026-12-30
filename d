@@ -124,6 +124,12 @@ case "$CMD" in
         exec 9>&-
         rm -f "$tokens"
         [ -z "$failures" ]
+
+        # Also verify `--features rt,memory-x` on representative MSPM0 and MSPM33 chips.
+        for feature in mspm0g3507pm mspm0c1104dgs20 mspm33c321apz; do
+            cargo build --release --manifest-path build/msp-metapac/Cargo.toml \
+                --features "pac,metadata,rt,memory-x,$feature"
+        done
     ;;
     *)
         echo "unknown command"

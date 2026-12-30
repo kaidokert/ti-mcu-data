@@ -38,6 +38,10 @@ fieldset/CLKCFG:
     description: Async Clock Request is blocked from starting SYSOSC or forcing bus clock to 32MHz.
     bit_offset: 8
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: CLKCFG_KEY
 fieldset/GPRCM_STAT:
   description: Status Register.
   fields:
@@ -60,6 +64,10 @@ fieldset/PWREN:
     description: Enable the power.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: PWREN_KEY
 fieldset/RSTCTL:
   description: Reset Control.
   fields:
@@ -71,6 +79,25 @@ fieldset/RSTCTL:
     description: Clear the RESETSTKY bit in the STAT register.
     bit_offset: 1
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: RSTCTL_KEY
+enum/CLKCFG_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 169
+enum/PWREN_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 38
+enum/RSTCTL_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 177
 enum/SELECT:
   bit_size: 2
   variants:

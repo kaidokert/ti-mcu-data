@@ -27,7 +27,7 @@ fn interrupt_enum(chip: &Chip) -> TokenStream {
         .filter(|(_, interrupt)| interrupt.num >= 0)
         .map(|(_, interrupt)| {
             let name = Ident::new(&interrupt.name, Span::call_site());
-            let value = Literal::u8_unsuffixed(interrupt.num as _);
+            let value = Literal::u16_unsuffixed(interrupt.num as _);
 
             quote! { #name = #value }
         });
@@ -126,10 +126,14 @@ fn rt_vectors(chip: &Chip) -> TokenStream {
         };
     }
 
-    let fns = chip.interrupts.values().map(|interrupt| {
-        let name = Ident::new(&interrupt.name, Span::call_site());
-        quote! { fn #name (); }
-    });
+    let fns = chip
+        .interrupts
+        .values()
+        .filter(|interrupt| interrupt.num >= 0)
+        .map(|interrupt| {
+            let name = Ident::new(&interrupt.name, Span::call_site());
+            quote! { fn #name (); }
+        });
 
     // let _group_interrupt_handlers = chip
     //     .interrupts

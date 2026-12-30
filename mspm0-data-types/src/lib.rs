@@ -343,6 +343,14 @@ pub struct Interrupt {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DmaChannel {
+    /// DMA controller instance index when a device has multiple DMA blocks (e.g. DMA0/DMA1).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dma: Option<u8>,
+
+    /// Hardware channel index within `dma` when distinct from the map key.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub channel: Option<u8>,
+
     /// Whether this is a full channel or basic channel.
     pub full: bool,
 }

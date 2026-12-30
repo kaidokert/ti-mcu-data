@@ -531,35 +531,46 @@ fn generate_missing(
 
     // MSPM33 UNICOMM instances expose protocol-specific register blocks (`UC*_UART`, `UC*_SPI`,
     // `UC*_I2CC`, `UC*_I2CT`) in the SDK header alongside the `UC*` GPRCM/IPMODE block.
-    let unicomm_parents: Vec<(String, PowerDomain)> = peripherals
-        .values()
-        .filter(|p| p.ty == PeripheralType::Unicomm)
-        .map(|p| (p.name.clone(), p.power_domain))
-        .collect();
-    for (parent_name, power_domain) in unicomm_parents {
-        for (suffix, ty) in [
-            ("_UART", PeripheralType::UnicommUart),
-            ("_SPI", PeripheralType::UnicommSpi),
-            ("_I2CC", PeripheralType::UnicommI2cc),
-            ("_I2CT", PeripheralType::UnicommI2ct),
-        ] {
-            let sub_name = format!("{parent_name}{suffix}");
-            if let Some(&address) = header.peripheral_addresses.get(&sub_name) {
-                let version = PERIMAP
-                    .get(&format!("{chip_name}:{ty}"))
-                    .map(|s| s.to_string());
-                peripherals.insert(
-                    sub_name.clone(),
-                    Peripheral {
-                        name: sub_name,
-                        ty,
-                        version,
-                        address: Some(address),
-                        power_domain,
-                        pins: vec![],
-                        sys_fentries: None,
-                    },
-                );
+    if chip_name.starts_with("mspm33") {
+        let unicomm_parents: Vec<(String, PowerDomain)> = peripherals
+            .values()
+            .filter(|p| p.ty == PeripheralType::Unicomm)
+            .map(|p| (p.name.clone(), p.power_domain))
+            .collect();
+        for (parent_name, power_domain) in unicomm_parents {
+            let parent_sysconfig = sysconfig
+                .peripherals
+                .values()
+                .find(|p| p.name == parent_name);
+
+            for (suffix, ty, fentries_attr) in [
+                ("_UART", PeripheralType::UnicommUart, "SYS_UART_FENTRIES"),
+                ("_SPI", PeripheralType::UnicommSpi, "SYS_SPI_FENTRIES"),
+                ("_I2CC", PeripheralType::UnicommI2cc, "SYS_I2CC_FENTRIES"),
+                ("_I2CT", PeripheralType::UnicommI2ct, "SYS_I2CT_FENTRIES"),
+            ] {
+                let sub_name = format!("{parent_name}{suffix}");
+                if let Some(&address) = header.peripheral_addresses.get(&sub_name) {
+                    let version = PERIMAP
+                        .get(&format!("{chip_name}:{ty}"))
+                        .map(|s| s.to_string());
+                    let sys_fentries = parent_sysconfig
+                        .and_then(|p| p.attributes.get(fentries_attr))
+                        .and_then(|v| v.as_str())
+                        .and_then(|s| s.parse::<usize>().ok());
+                    peripherals.insert(
+                        sub_name.clone(),
+                        Peripheral {
+                            name: sub_name,
+                            ty,
+                            version,
+                            address: Some(address),
+                            power_domain,
+                            pins: vec![],
+                            sys_fentries,
+                        },
+                    );
+                }
             }
         }
     }
@@ -838,7 +849,7 @@ fn generate_irqs(
 
 fn generate_dma_channels(sysconfig: &SysconfigFile) -> anyhow::Result<BTreeMap<u32, DmaChannel>> {
     static PATTERN: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"DMA(?<inst>\d*)_CH(?<channel>\d+)").unwrap());
+        LazyLock::new(|| Regex::new(r"^DMA(?<inst>\d*)_CH(?<channel>\d+)$").unwrap());
 
     let mut channels = BTreeMap::new();
 
@@ -849,16 +860,10 @@ fn generate_dma_channels(sysconfig: &SysconfigFile) -> anyhow::Result<BTreeMap<u
     {
         let name = &channel.name;
         let captures = PATTERN.captures(name).unwrap();
-        let inst_offset = match captures.name("inst").map(|m| m.as_str()).unwrap_or("") {
-            "" | "0" => 0,
-            // MSPM33 has DMA0 (4 channels) and DMA1 (12 channels); offset DMA1 channels to avoid collision.
-            "1" => 16,
-            other => other.parse::<u32>().unwrap_or(0) * 16,
-        };
-        let channel_number = inst_offset
-            + captures["channel"]
-                .parse::<u32>()
-                .context("Could not parse DMA channel number")?;
+        let inst_str = captures.name("inst").map(|m| m.as_str()).unwrap_or("");
+        let hw_channel = captures["channel"]
+            .parse::<u8>()
+            .context("Could not parse DMA channel number")?;
         let full = channel
             .attributes
             .get("full_channel")
@@ -868,7 +873,25 @@ fn generate_dma_channels(sysconfig: &SysconfigFile) -> anyhow::Result<BTreeMap<u
             .as_bool()
             .context(format!("{name} full_channel attribute is not a bool"))?;
 
-        channels.insert(channel_number, DmaChannel { full });
+        let (key, dma, channel_field) = if inst_str.is_empty() {
+            (hw_channel as u32, None, None)
+        } else {
+            let dma_inst = inst_str.parse::<u8>().context(format!(
+                "{name}: invalid DMA controller instance '{inst_str}'"
+            ))?;
+            // Keep a collision-free deterministic map key while storing real `(dma, channel)`.
+            let key = (dma_inst as u32) * 16 + hw_channel as u32;
+            (key, Some(dma_inst), Some(hw_channel))
+        };
+
+        channels.insert(
+            key,
+            DmaChannel {
+                dma,
+                channel: channel_field,
+                full,
+            },
+        );
     }
 
     Ok(channels)

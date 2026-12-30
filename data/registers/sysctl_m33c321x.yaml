@@ -346,6 +346,10 @@ fieldset/BORCLRCMD:
     description: GO clears any prior BOR violation status indications and attempts to change the active BOR mode to that specified in the LEVEL field of the BORTHRESHOLD register.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: BORCLRCMD_KEY
 fieldset/BORTHRESHOLD:
   description: BOR threshold selection.
   fields:
@@ -448,6 +452,10 @@ fieldset/EXLFCTL:
     description: Set SETUSEEXLF to switch LFCLK to the LFCLK_IN digital clock input. Once set, SETUSEEXLF remains set until the next BOOTRST.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: EXLFCTL_KEY
 fieldset/EXRSTPIN:
   description: Disable the reset function of the NRST pin.
   fields:
@@ -455,6 +463,10 @@ fieldset/EXRSTPIN:
     description: Set DISABLE to disable the reset function of the NRST pin. Once set, this configuration is locked until the next POR.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: EXRSTPIN_KEY
 fieldset/FCC:
   description: Frequency clock counter (FCC) count.
   fields:
@@ -469,6 +481,10 @@ fieldset/FCCCMD:
     description: Set GO to start a capture with the frequency clock counter (FCC).
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: FCCCMD_KEY
 fieldset/FIPPROTMAINEND:
   description: Flash IP Protection End Address.
   fields:
@@ -490,6 +506,10 @@ fieldset/FLBANKSWP:
     description: '1: Use Upper Bank as Logical 0.'
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: FLBANKSWP_KEY
 fieldset/FLBANKSWPPOLICY:
   description: Flash Bank Swap Policy.
   fields:
@@ -497,6 +517,10 @@ fieldset/FLBANKSWPPOLICY:
     description: '1: Disables Policy To Allow Flash Bank Swapping.'
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: FLBANKSWPPOLICY_KEY
 fieldset/FRXPROTMAINEND:
   description: Flash RX Protection End Address.
   fields:
@@ -526,6 +550,10 @@ fieldset/FWENABLE:
     description: Not used.
     bit_offset: 8
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: FWENABLE_KEY
 fieldset/FWPROTMAINDATA:
   description: Read-Write Protection for first 4 Sectors of Data Bank.
   fields:
@@ -742,6 +770,10 @@ fieldset/INITDONE:
     description: INITCODE writes 1 for PASS, left unwritten a timeout will occur if not blocked.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: INITDONE_KEY
 fieldset/ISET:
   description: SYSCTL interrupt set.
   fields:
@@ -804,6 +836,10 @@ fieldset/LFXTCTL:
     description: Set SETUSELFXT to switch LFCLK to LFXT. Once set, SETUSELFXT remains set until the next BOOTRST.
     bit_offset: 1
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: LFXTCTL_KEY
 fieldset/MCLKCFG:
   description: Main clock (MCLK) configuration.
   fields:
@@ -1009,6 +1045,10 @@ fieldset/RESETCMD:
     description: Execute the reset specified in RESETLEVEL.LEVEL. Must be written together with the KEY.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: RESETCMD_KEY
 fieldset/RESETLEVEL:
   description: Reset level for application-triggered reset command.
   fields:
@@ -1098,6 +1138,10 @@ fieldset/SHDNIOREL:
     description: Set RELEASE to release the IO after a SHUTDOWN mode exit.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: SHDNIOREL_KEY
 fieldset/SHUTDNSTORE0:
   description: Shutdown storage memory (byte 0).
   fields:
@@ -1141,6 +1185,10 @@ fieldset/SRAMCFG:
     description: SRAM BANK3 Initialization.
     bit_offset: 19
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: SRAMCFG_KEY
 fieldset/SWDCFG:
   description: Disable the SWD function on the SWD pins.
   fields:
@@ -1148,6 +1196,10 @@ fieldset/SWDCFG:
     description: Set DISABLE to disable the SWD function on SWD pins, allowing the SWD pins to be used as GPIO.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: SWDCFG_KEY
 fieldset/SYSOSCCFG:
   description: SYSOSC configuration.
   fields:
@@ -1171,6 +1223,10 @@ fieldset/SYSOSCFCLCTL:
     description: Set SETUSEFCL to enable the frequency correction loop in SYSOSC. Once enabled, this state is locked until the next BOOTRST.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: SYSOSCFCLCTL_KEY
 fieldset/SYSPLLCFG0:
   description: SYSPLL reference and output configuration.
   fields:
@@ -1365,6 +1421,10 @@ fieldset/SYSSTATUSCLR:
     description: Set ALLECC to clear all ECC related SYSSTATUS indicators.
     bit_offset: 0
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: SYSSTATUSCLR_KEY
 fieldset/SYSTEMCFG:
   description: System configuration.
   fields:
@@ -1380,6 +1440,10 @@ fieldset/SYSTEMCFG:
     description: SUPERCAP specifies whether the battery backup system can be powered by a SUPERCAP.
     bit_offset: 8
     bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: SYSTEMCFG_KEY
 fieldset/WRITELOCK:
   description: SYSCTL register write lockout.
   fields:
@@ -1399,6 +1463,11 @@ enum/ANACPUMPCFG:
   - name: ONALWAYS
     description: VBOOST is always enabled.
     value: 2
+enum/BORCLRCMD_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 199
 enum/BORCURTHRESHOLD:
   bit_size: 2
   variants:
@@ -1504,6 +1573,16 @@ enum/EXCLKSRC:
   - name: SYSPLLOUT1
     description: CLK_OUT is SYSPLLCLK1 (SYSPLLCLK1 must be <=48MHz).
     value: 5
+enum/EXLFCTL_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 54
+enum/EXRSTPIN_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 30
 enum/EXTDIVCAN:
   bit_size: 3
   variants:
@@ -1558,6 +1637,11 @@ enum/EXTDIVMCLK:
   - name: DIV16
     description: CLK_OUT source is divided by 16.
     value: 7
+enum/FCCCMD_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 14
 enum/FCCLVLTRIG:
   bit_size: 1
   variants:
@@ -1603,6 +1687,16 @@ enum/FCCTRIGSRC:
   - name: LFCLK
     description: FCC trigger is the LFCLK.
     value: 1
+enum/FLBANKSWPPOLICY_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 202
+enum/FLBANKSWP_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 88
 enum/FREQ:
   bit_size: 2
   variants:
@@ -1612,6 +1706,11 @@ enum/FREQ:
   - name: SYSOSC4M
     description: Low frequency (4MHz).
     value: 1
+enum/FWENABLE_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 118
 enum/HFXTRSEL:
   bit_size: 2
   variants:
@@ -1752,6 +1851,11 @@ enum/IIDX_STAT:
     value: 7
   - name: HSCLKGOOD
     value: 8
+enum/INITDONE_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 157
 enum/LFCLKMUX:
   bit_size: 2
   variants:
@@ -1764,6 +1868,11 @@ enum/LFCLKMUX:
   - name: EXLF
     description: LFCLK is sourced from LFCLK_IN (external digital clock input).
     value: 2
+enum/LFXTCTL_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 145
 enum/MCLKDIVCFG:
   bit_size: 3
   variants:
@@ -1985,6 +2094,11 @@ enum/RDIVCLK2X:
   - name: CLK2XDIV16
     description: SYSPLLCLK1 is divided by 16.
     value: 15
+enum/RESETCMD_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 228
 enum/RESETLEVEL_LEVEL:
   bit_size: 3
   variants:
@@ -2003,6 +2117,26 @@ enum/RESETLEVEL_LEVEL:
   - name: BOOTLOADEREXIT
     description: Issue a SYSRST and exit the boot strap loader (BSL).
     value: 4
+enum/SHDNIOREL_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 145
+enum/SRAMCFG_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 181
+enum/SWDCFG_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 98
+enum/SYSOSCFCLCTL_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 42
 enum/SYSOSCFREQ:
   bit_size: 2
   variants:
@@ -2021,6 +2155,16 @@ enum/SYSPLLREF:
   - name: HFCLK
     description: SYSPLL reference is HFCLK.
     value: 1
+enum/SYSSTATUSCLR_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 206
+enum/SYSTEMCFG_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 27
 enum/XT1DRIVE:
   bit_size: 2
   variants:
