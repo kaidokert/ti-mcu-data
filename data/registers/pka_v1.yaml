@@ -1,0 +1,714 @@
+block/GPRCM:
+  items:
+  - name: PWREN
+    description: Power enable.
+    byte_offset: 0
+    fieldset: PWREN
+  - name: RSTCTL
+    description: Reset Control.
+    byte_offset: 4
+    access: Write
+    fieldset: RSTCTL
+  - name: STAT
+    description: Status Register.
+    byte_offset: 20
+    access: Read
+    fieldset: STAT
+block/PKA:
+  description: PKA_REGS.
+  items:
+  - name: GPRCM
+    array:
+      len: 1
+      stride: 24
+    byte_offset: 2048
+    block: GPRCM
+  - name: PKA_APTR
+    description: A operand address offset.
+    byte_offset: 81920
+    fieldset: PKA_APTR
+  - name: PKA_BPTR
+    description: B operand address offset.
+    byte_offset: 81924
+    fieldset: PKA_BPTR
+  - name: PKA_CPTR
+    description: C operand address offset.
+    byte_offset: 81928
+    fieldset: PKA_CPTR
+  - name: PKA_DPTR
+    description: D operand address offset.
+    byte_offset: 81932
+    fieldset: PKA_DPTR
+  - name: PKA_ALENGTH
+    description: Length of A operand.
+    byte_offset: 81936
+    fieldset: PKA_ALENGTH
+  - name: PKA_BLENGTH
+    description: Length of B operand.
+    byte_offset: 81940
+    fieldset: PKA_BLENGTH
+  - name: PKA_SHIFT
+    description: Bits to shift.
+    byte_offset: 81944
+    fieldset: PKA_SHIFT
+  - name: PKA_FUNCTION
+    description: control bits to start basic PKCP as well as complex Sequencer operations.
+    byte_offset: 81948
+    fieldset: PKA_FUNCTION
+  - name: PKA_COMPARE
+    description: Result of compare.
+    byte_offset: 81952
+    fieldset: PKA_COMPARE
+  - name: PKA_MSW
+    description: MS non-zero word address.
+    byte_offset: 81956
+    fieldset: PKA_MSW
+  - name: PKA_DIVMSW
+    description: MS non-zero word address for remainder (MOD and DIV ops).
+    byte_offset: 81960
+    fieldset: PKA_DIVMSW
+  - name: PKA_ISTA_CTRL
+    description: This register provides control and status bits related to the Illegal State and Timing Attack features of the PKCP.
+    byte_offset: 81968
+    fieldset: PKA_ISTA_CTRL
+  - name: PKCP_PRIO_CTRL
+    description: PKCP or Sequencer RAM Access Priority Control.
+    byte_offset: 82116
+    fieldset: PKCP_PRIO_CTRL
+  - name: PKA_SEQ_CTRL
+    description: PKA Squencer control or status.
+    byte_offset: 82120
+    fieldset: PKA_SEQ_CTRL
+  - name: PKA_FW_OPTIONS
+    description: FW options register.
+    byte_offset: 82128
+    fieldset: PKA_FW_OPTIONS
+  - name: PKA_OPTIONS
+    description: HW configured options.
+    byte_offset: 82164
+    fieldset: PKA_OPTIONS
+  - name: PKA_SW_REV
+    description: FW revision numbers, capabilities.
+    byte_offset: 82168
+    fieldset: PKA_SW_REV
+  - name: PKA_REVISION
+    description: PKA HW revision, EIP code.
+    byte_offset: 82172
+    fieldset: PKA_REVISION
+  - name: PKA_RAM_DATA
+    description: PKA DATA RAM - 512 Locations - 2KB.
+    array:
+      len: 512
+      stride: 4
+    byte_offset: 90112
+  - name: AIC_POL_CTRL
+    description: Input Polarity Control Register.
+    byte_offset: 98304
+    fieldset: AIC_POL_CTRL
+  - name: AIC_TYPE_CTRL
+    description: Input Type Control Register.
+    byte_offset: 98308
+    fieldset: AIC_TYPE_CTRL
+  - name: AIC_ENABLE_CTRL
+    description: Interrupt Enable Control Register.
+    byte_offset: 98312
+    fieldset: AIC_ENABLE_CTRL
+  - name: AIC_RAW_STAT
+    description: Raw Interrupt Pending Status Register.
+    byte_offset: 98316
+    fieldset: AIC_RAW_STAT
+  - name: AIC_ENABLED_STAT
+    description: Masked Interrupt Pending Status Register.
+    byte_offset: 98320
+    fieldset: AIC_ENABLED_STAT
+  - name: AIC_ENABLE_CLR
+    description: Interrupt Disable Register.
+    byte_offset: 98324
+    fieldset: AIC_ENABLE_CLR
+  - name: AIC_OPTIONS
+    description: AIC Configuration Register.
+    byte_offset: 98328
+    fieldset: AIC_OPTIONS
+  - name: AIC_VERSION
+    description: AIC HW revision, EIP code.
+    byte_offset: 98332
+    fieldset: AIC_VERSION
+  - name: EIP150_OPTIONS
+    description: PKP Configuration Register.
+    byte_offset: 114680
+    fieldset: EIP150_OPTIONS
+  - name: EIP150_REVISION
+    description: PKP HW revision, EIP code.
+    byte_offset: 114684
+    fieldset: EIP150_REVISION
+  - name: AIC_ENABLE_SET
+    description: Interrupt Enable Register.
+    byte_offset: 163852
+    fieldset: AIC_ENABLE_SET
+  - name: AIC_ACK
+    description: Interrupt Acknowledge Register.
+    byte_offset: 163856
+    fieldset: AIC_ACK
+fieldset/AIC_ACK:
+  description: Interrupt Acknowledge Register.
+  fields:
+  - name: ACKNOWLEDGE
+    description: 0 = No effect. 1 = Acknowledge the interrupt signal, clears the status bit. The activated bit of Acknowledge will be cleared internally.
+    bit_offset: 0
+    bit_size: 4
+  - name: ACKNOWLEDGEBIT56
+    description: 0 = No effect. 1 = Acknowledge the interrupt signal, clears the status bit. The activated bit of Acknowledge will be cleared internally.
+    bit_offset: 5
+    bit_size: 2
+fieldset/AIC_ENABLED_STAT:
+  description: Masked Interrupt Pending Status Register.
+  fields:
+  - name: ENABLESTATUS
+    description: 0 = Inactive 1 = Pending.
+    bit_offset: 0
+    bit_size: 4
+  - name: ENABLESTATUSBIT56
+    description: 0 = Inactive 1 = Pending.
+    bit_offset: 5
+    bit_size: 2
+fieldset/AIC_ENABLE_CLR:
+  description: Interrupt Disable Register.
+  fields:
+  - name: ENABLECLEAR
+    description: Individual interrupt disable bits per interrupt input 0 = No effect. 1 = Resets the corresponding bit in the AIC_ENABLE_CTRL register to '0', i.e. disables that interrupt. The activated bit of EnableClear will be cleared internally.
+    bit_offset: 0
+    bit_size: 4
+  - name: ENABLECLEARBIT56
+    description: 0 = No effect. 1 = Acknowledge the interrupt signal, clears the status bit. The activated bit of Acknowledge will be cleared internally.
+    bit_offset: 5
+    bit_size: 2
+fieldset/AIC_ENABLE_CTRL:
+  description: Interrupt Enable Control Register.
+  fields:
+  - name: ENABLECONTROL
+    description: 0 = Disabled 1 = Enabled.
+    bit_offset: 0
+    bit_size: 4
+  - name: ENABLECONTROLBIT56
+    description: 0 = Disabled 1 = Enabled.
+    bit_offset: 5
+    bit_size: 2
+fieldset/AIC_ENABLE_SET:
+  description: Interrupt Enable Register.
+  fields:
+  - name: ENABLESET
+    description: 0 = Inactive 1 = Pending.
+    bit_offset: 0
+    bit_size: 4
+  - name: ENABLESETBIT56
+    description: 0 = Inactive 1 = Pending.
+    bit_offset: 5
+    bit_size: 2
+fieldset/AIC_OPTIONS:
+  description: AIC Configuration Register.
+  fields:
+  - name: NUMBER_OF_INPUTS
+    description: 'The EIP-201 supports up to 32 interrupt sources but the EIP-150 only has a maximum of 7 internal interrupt sources when all options are present: PKA (3), TRNG (1), reserved for backward compatibility (1), bus interface error (1) and PKA protection (1).'
+    bit_offset: 0
+    bit_size: 6
+fieldset/AIC_POL_CTRL:
+  description: Input Polarity Control Register.
+  fields:
+  - name: INT_0
+    description: 1 = high level/rising edge.
+    bit_offset: 0
+    bit_size: 1
+  - name: INT_1
+    description: 1 = high level/rising edge.
+    bit_offset: 1
+    bit_size: 1
+  - name: INT_2
+    description: 1 = high level/rising edge.
+    bit_offset: 2
+    bit_size: 1
+  - name: TRNG_IRQ
+    description: 1 = high level/rising edge.
+    bit_offset: 3
+    bit_size: 1
+  - name: SL_ERR_INT
+    description: 1 = high level/rising edge.
+    bit_offset: 5
+    bit_size: 1
+  - name: PROTECTION_INT
+    description: 1 = high level/rising edge.
+    bit_offset: 6
+    bit_size: 1
+fieldset/AIC_RAW_STAT:
+  description: Raw Interrupt Pending Status Register.
+  fields:
+  - name: RAWSTATUS
+    description: 0 = Inactive 1 = Pending.
+    bit_offset: 0
+    bit_size: 4
+  - name: RAWSTATUSBIT56
+    description: 0 = Inactive 1 = Pending.
+    bit_offset: 5
+    bit_size: 2
+fieldset/AIC_TYPE_CTRL:
+  description: Input Type Control Register.
+  fields:
+  - name: INT_0
+    description: 1 = Edge.
+    bit_offset: 0
+    bit_size: 1
+  - name: INT_1
+    description: 1 = Edge.
+    bit_offset: 1
+    bit_size: 1
+  - name: INT_2
+    description: 1 = Edge.
+    bit_offset: 2
+    bit_size: 1
+  - name: TRNG_IRQ
+    description: 1 = Edge.
+    bit_offset: 3
+    bit_size: 1
+  - name: SL_ERR_INT
+    description: 1 = Edge.
+    bit_offset: 5
+    bit_size: 1
+  - name: PROTECTION_INT
+    description: 1 = Edge.
+    bit_offset: 6
+    bit_size: 1
+fieldset/AIC_VERSION:
+  description: AIC HW revision, EIP code.
+  fields:
+  - name: BASIC_EIP_NUMBER
+    description: These bits encode the Rambus EIP number for the AIC. As the AIC is called the EIP-201 in Rambuss IP numbering so this field contains the value 201 (decimal) or 0xC9.
+    bit_offset: 0
+    bit_size: 8
+  - name: COMPLEMENT_OF_BASIC_EIP_NUMBER
+    description: These bits simply contain the complement of bits [7:0] (0x36), used by a driver to ascertain that the AIC_VERSION register is indeed read.
+    bit_offset: 8
+    bit_size: 8
+  - name: PATCH_LEVEL
+    description: These bits encode the hardware patch level for this module they start at value 0 on the first release.
+    bit_offset: 16
+    bit_size: 4
+  - name: MINOR_REVISION
+    description: These bits encode the minor version number for this module.
+    bit_offset: 20
+    bit_size: 4
+  - name: MAJOR_REVISION
+    description: These bits encode the major version number for this module.
+    bit_offset: 24
+    bit_size: 4
+fieldset/EIP150_OPTIONS:
+  description: PKP Configuration Register.
+  fields:
+  - name: SLAVE_INTERFACE
+    description: 'This field decodes the type slave interface that used for the EIP-150. 0b0001 : AHB slave interface. 0b0011 : AXI slave interface. 0b1001 : Asynchronous AHB slave interface. 0b1101 : Asynchronous APB slave interface. Other values are reserved for future use.'
+    bit_offset: 0
+    bit_size: 4
+  - name: EIP28_PRESENT
+    description: 'When set to 1: indicates that an EIP-28 PKA is included in the EIP-150.'
+    bit_offset: 8
+    bit_size: 1
+  - name: EIP76_PRESENT
+    description: 'When set to 1: indicates that an EIP-76 TRNG is included in the EIP-150.'
+    bit_offset: 9
+    bit_size: 1
+  - name: AIC_PRESENT
+    description: 'When set to 1: indicates that an EIP-201 AIC is included in the EIP-150.'
+    bit_offset: 10
+    bit_size: 1
+  - name: RAM_ZEROIZE
+    description: 'When set to 1: indicates that PKA/LMNE RAM ZEROIZE logic is present.'
+    bit_offset: 11
+    bit_size: 1
+fieldset/EIP150_REVISION:
+  description: PKP HW revision, EIP code.
+  fields:
+  - name: EIP_NUMBER
+    description: These bits encode the Rambus EIP number for the EIP-150.
+    bit_offset: 0
+    bit_size: 8
+  - name: BIT_BY_BIT_COMPLEMENT_OF_EIP_NUMBER
+    description: These bits simply contain the complement of bits 7 down to 0 used by a driver to ascertain that the EIP150_REVISION register is indeed read.
+    bit_offset: 8
+    bit_size: 8
+  - name: PATCH_LEVEL
+    description: encoding for hardware patch level, they start at value 0 on the first release.
+    bit_offset: 16
+    bit_size: 4
+  - name: MINOR_REVISION
+    description: These bits encode the minor version number for this module.
+    bit_offset: 20
+    bit_size: 4
+  - name: MAJOR_REVISION
+    description: These bits encode the major version number for this module.
+    bit_offset: 24
+    bit_size: 4
+fieldset/PKA_ALENGTH:
+  description: Length of A operand.
+  fields:
+  - name: ALENGTH
+    description: This register specifies the length (in 32-bit words) of Vector A.
+    bit_offset: 0
+    bit_size: 10
+fieldset/PKA_APTR:
+  description: A operand address offset.
+  fields:
+  - name: APTR
+    description: This register specifies the location of Vector A within the PKA Data RAM. Vectors are identified through the location of their least-significant 32-bit word. Note that bit [0] must be zero to ensure that the vector starts at an 8-byte boundary.
+    bit_offset: 0
+    bit_size: 11
+fieldset/PKA_BLENGTH:
+  description: Length of B operand.
+  fields:
+  - name: BLENGTH
+    description: This register specifies the length (in 32-bit words) of Vector B.
+    bit_offset: 0
+    bit_size: 10
+fieldset/PKA_BPTR:
+  description: B operand address offset.
+  fields:
+  - name: BPTR
+    description: This register specifies the location of Vector B within the PKA Data RAM. Vectors are identified through the location of their least-significant 32-bit word. Note that bit [0] must be zero to ensure that the vector starts at an 8-byte boundary.
+    bit_offset: 0
+    bit_size: 11
+fieldset/PKA_COMPARE:
+  description: Result of compare.
+  fields:
+  - name: AEQB
+    description: Vector A = Vector B.
+    bit_offset: 0
+    bit_size: 1
+  - name: ALTB
+    description: Vector A < Vector B.
+    bit_offset: 1
+    bit_size: 1
+  - name: AGTB
+    description: Vector A > Vector B.
+    bit_offset: 2
+    bit_size: 1
+fieldset/PKA_CPTR:
+  description: C operand address offset.
+  fields:
+  - name: CPTR
+    description: This register specifies the location of Vector C within the PKA Data RAM. Vectors are identified through the location of their least-significant 32-bit word. Note that bit [0] must be zero to ensure that the vector starts at an 8-byte boundary.
+    bit_offset: 0
+    bit_size: 11
+fieldset/PKA_DIVMSW:
+  description: MS non-zero word address for remainder (MOD and DIV ops).
+  fields:
+  - name: MSW_ADDRESS
+    description: Address of the most significant nonzero 32 bit word of the Remainder result vector in PKA Data RAM.
+    bit_offset: 0
+    bit_size: 11
+  - name: ZERO_RESULT_VECTOR
+    description: The remainder result vector is all zeroes, ignore the address returned in bits 10 to 0.
+    bit_offset: 15
+    bit_size: 1
+fieldset/PKA_DPTR:
+  description: D operand address offset.
+  fields:
+  - name: DPTR
+    description: This register specifies the location of Vector D within the PKA Data RAM. Vectors are identified through the location of their least-significant 32-bit word. Note that bit [0] must be zero to ensure that the vector starts at an 8-byte boundary.
+    bit_offset: 0
+    bit_size: 11
+fieldset/PKA_FUNCTION:
+  description: control bits to start basic PKCP as well as complex Sequencer operations.
+  fields:
+  - name: MULTIPLY
+    description: Perform multiply operation.
+    bit_offset: 0
+    bit_size: 1
+  - name: ADDSUB
+    description: Perform combined add, subtract operation.
+    bit_offset: 1
+    bit_size: 1
+  - name: MSONEBIT
+    description: Loads the location of the Most Significant one bit within the result word indicated in the PKA_MSW register into bits [4:0] of the PKA_DIVMSW register, can only be used with basic PKCP operations, except for Divide, Modulo and Compare.
+    bit_offset: 3
+    bit_size: 1
+  - name: ADD
+    description: Perform add operation.
+    bit_offset: 4
+    bit_size: 1
+  - name: SUBTRACT
+    description: Perform subtract operation.
+    bit_offset: 5
+    bit_size: 1
+  - name: RSHIFT
+    description: Perform right shift operation.
+    bit_offset: 6
+    bit_size: 1
+  - name: LSHIFT
+    description: Perform left shift operation.
+    bit_offset: 7
+    bit_size: 1
+  - name: DIVIDE
+    description: Perform divide operation.
+    bit_offset: 8
+    bit_size: 1
+  - name: MODULO
+    description: Perform modulo operation.
+    bit_offset: 9
+    bit_size: 1
+  - name: COMPARE
+    description: Perform compare operation.
+    bit_offset: 10
+    bit_size: 1
+  - name: COPY
+    description: Perform copy operation.
+    bit_offset: 11
+    bit_size: 1
+  - name: SEQOP
+    description: These bits select the complex Sequencer operation to perform. The encoding of these operations is determined by the Sequencer firmware.
+    bit_offset: 12
+    bit_size: 3
+  - name: RUNFUNC
+    description: The Host sets this bit to instruct the PKA module to begin processing the basic PKCP or complex Sequencer operation. This bit is reset low automatically when the operation is complete.
+    bit_offset: 15
+    bit_size: 1
+  - name: SEQOPEXT
+    description: These bits select the complex Sequencer operation to perform. The encoding of these operations is determined by the Sequencer firmware.
+    bit_offset: 16
+    bit_size: 3
+  - name: STALLRESULT
+    description: When written with a 1b, updating of the PKA_COMPARE, PKA_MSW and PKA_DIVMSW registers, as well as resetting the Run bit is stalled beyond the point that a running operation is finished.
+    bit_offset: 24
+    bit_size: 1
+fieldset/PKA_FW_OPTIONS:
+  description: FW options register.
+  fields:
+  - name: RSA_SUPPORT
+    description: 'xxxxx1 : ModExp is supported xxxx1x : ModExpCRT is supported xxx1xx : ModInv is supported xx1xxx : Reserved for SCAP command x1xxxx : ditto 1xxxxx : ditto.'
+    bit_offset: 0
+    bit_size: 6
+  - name: NIST_CURVE_SUPPORT
+    description: 'xxxxxxx1 : ECpMUL is supported xxxxxx1x : ECpMULxyz is supported xxxxx1xx : Reserved for SCAP command xxxx1xxx : ECpADD is supported xxx1xxxx : ECpADDxyz is supported xx1xxxxx : Not used, reserved for future use x1xxxxxx : ditto 1xxxxxxx : ditto.'
+    bit_offset: 6
+    bit_size: 8
+  - name: MONT_CURVE_SUPPORT
+    description: 'xxx1 : ECmontMUL is supported xx1x : Reserved for SCAP command x1xx : Not used, reserved for future use 1xxx : ditto.'
+    bit_offset: 14
+    bit_size: 4
+  - name: DIGITAL_SIGNATURE_SUPPORT
+    description: 'xxxxxxxxx1 : DSASIGN is supported xxxxxxxx1x : DSAVERIFY is supported xxxxxxx1xx : ECDSApSIGN is supported xxxxxx1xxx : ECDSApVERIFY is supported xxxxx1xxxx : SM2DSApSIGN is supported xxxx1xxxxx : SM2DSApVERIFY is supported xxx1xxxxxx : Reserved for SCAP command xx1xxxxxxx : ditto x1xxxxxxxx : ditto 1xxxxxxxxx : ditto.'
+    bit_offset: 18
+    bit_size: 10
+  - name: MISCELLANEOUS
+    description: 'xxx1 : Reserved for Binary curve support xx1x : Reserved for SCAP functionality extension x1xx : Fixed-Point ECp multiplication is supported 1xxx : Shamirs trick is configured for ECDSApVERIFY and SM2DSApVERIFY.'
+    bit_offset: 28
+    bit_size: 4
+fieldset/PKA_ISTA_CTRL:
+  description: This register provides control and status bits related to the Illegal State and Timing Attack features of the PKCP.
+  fields:
+  - name: DUMMY_CORR
+    description: 1b = enable dummy correction cycles in the basic PKCP DIV and MOD operations. These dummy cycles remove the variability of these operations at the cost of a running time that can be up to around 70 percent longer.
+    bit_offset: 0
+    bit_size: 1
+  - name: FORCE_ERROR
+    description: 1b = force FSM errors, eg jump to an illegal state, when starting basic PKCP operations, these should activate the fsm_error bit in this register.
+    bit_offset: 1
+    bit_size: 1
+  - name: PARAM_ERROR
+    description: This bit is set to 1b when an illegal operation code selecting more than 1 operation at a time is written to the PKA_FUNCTION register. It is also set to 1b when the highest 32-bit word of the B vector (divisor) input to a PKCP DIV or MOD operation equals zero MOD operation equals zero.
+    bit_offset: 30
+    bit_size: 1
+  - name: FSM_ERROR
+    description: This bit is set to 1b when one of the PKCP control FSMs enters an illegal state.
+    bit_offset: 31
+    bit_size: 1
+fieldset/PKA_MSW:
+  description: MS non-zero word address.
+  fields:
+  - name: ADDRESS
+    description: Address of the most significant non zero 32 bit word of the result vector in PKA Data RAM.
+    bit_offset: 0
+    bit_size: 11
+  - name: ZERO_RESULT_VECTOR
+    description: The result vector is all zeroes, ignore the address returned in bits 10 to 0.
+    bit_offset: 15
+    bit_size: 1
+fieldset/PKA_OPTIONS:
+  description: HW configured options.
+  fields:
+  - name: PKCP_CONFIGURATION
+    description: Value 1 indicates a PKCP with a 16x16 multiplier, value 2 indicates a PKCP with a 32x32 multiplier, other values reserved.
+    bit_offset: 0
+    bit_size: 2
+  - name: LNME_CONFIGURATION
+    description: Value 0 indicates NO LNME, value 1 indicates a standard LNME (with a single PE chain), value 2 indicates a dual LNME (with two parallel PE chains), other values reserved.
+    bit_offset: 2
+    bit_size: 3
+  - name: SEQUENCER_CONFIGURATION
+    description: Value 1 indicates a standard Sequencer, other values reserved.
+    bit_offset: 5
+    bit_size: 2
+  - name: PROGRAM_RAM
+    description: Value 1b indicates Sequencer program storage in RAM, value 0b in ROM.
+    bit_offset: 7
+    bit_size: 1
+  - name: PROTECTION_OPTION
+    description: Value 0 indicates that no additional protection features are present. Value 1 indicates that Illegal State and Timing Attack (ISTA) protection features are present. Value 3 indicates that ISTA protection features are present together with the PROT feature (detection of invalid Sequencer opcodes). Other values are reserved.
+    bit_offset: 8
+    bit_size: 3
+  - name: INT_MASKING
+    description: Value 0b (default) indicates that the main interrupt output (bit [1] of the interrupts output bus) is the direct complement of the Run bit in the PKA_CONTROL register, value 1b indicates that interrupt masking logic is present for this output.
+    bit_offset: 11
+    bit_size: 1
+  - name: MMM3A
+    description: When an LNME is present, this bit is 1b to indicate the MMM3A operation is implemented, otherwise this bit equals 0b.
+    bit_offset: 12
+    bit_size: 1
+  - name: ZEROIZATION
+    description: Value 1b indicates that hardware zeroization logic is present.
+    bit_offset: 13
+    bit_size: 1
+fieldset/PKA_REVISION:
+  description: PKA HW revision, EIP code.
+  fields:
+  - name: BASIC_EIP_NUMBER
+    description: 8 bits binary encoding of the EIP number, EIP-28 gives 0x1C.
+    bit_offset: 0
+    bit_size: 8
+  - name: COMPLEMENT_OF_BASIC_EIP_NUMBER
+    description: Bit-by-bit logic complement of bits [7:0], EIP-28 gives 0xE3.
+    bit_offset: 8
+    bit_size: 8
+  - name: HW_PATCH_LEVEL
+    description: 4 bits binary encoding of the hardware patch level, initial release will carry value zero. Patches are used to remove bugs without changing the functionality or interface of a module.
+    bit_offset: 16
+    bit_size: 4
+  - name: MINOR_HW_REVISION
+    description: 4 bits binary encoding of the minor hardware revision number.
+    bit_offset: 20
+    bit_size: 4
+  - name: MAJOR_HW_REVISION
+    description: 4 bits binary encoding of the major hardware revision number.
+    bit_offset: 24
+    bit_size: 4
+fieldset/PKA_SEQ_CTRL:
+  description: PKA Squencer control or status.
+  fields:
+  - name: SW_TRIGGERS
+    description: These bits can be used by software to trigger Sequencer operations.
+    bit_offset: 0
+    bit_size: 8
+  - name: SEQUENCER_STATUS
+    description: These read only bits are used by the Sequencer to communicate status to the outside world. Bit 8 is also used as Sequencer interrupt, with the complement of this bit OR-ed into the Run bit in PKA_FUNCTION.
+    bit_offset: 8
+    bit_size: 8
+  - name: HAMMING_ERROR
+    description: A 1b indicates a mismatch was detected between bits 28:24 of a Sequencer instruction word and the Hamming protection code calculated from bits 23:0 of that same instruction word. This Hamming code detects at least 2 bit errors in bits 23:0. The state of this bit is OR-ed into the protection_int output of the engine.
+    bit_offset: 16
+    bit_size: 1
+  - name: PARITY_ERROR
+    description: A 1b indicates parity error was detected.
+    bit_offset: 17
+    bit_size: 1
+  - name: ZERO_BUSY
+    description: When 1b is returned this read only bit indicates that the zeroization logic is busy. During zeroization the PKA cannot be used.
+    bit_offset: 18
+    bit_size: 1
+  - name: RAM_ECC_ERROR
+    description: 'Overall uncorrectable RAM SECDED EDC error status bit,This bit reads 1b when one or more uncorrectable error(s) occurred on the PKA #br#Data RAM.'
+    bit_offset: 19
+    bit_size: 1
+  - name: SEQ_ECC_ERROR
+    description: Sequencer uncorrectable RAM SECDED EDC error. This bit reads 1b when an uncorrectable error occurred while the Sequencer reads the PKA Data RAM.
+    bit_offset: 20
+    bit_size: 1
+  - name: SEQUENCER_UNLOCKED
+    description: 'This bit is set to 1b when the main Sequencer receives a SW reset during a complex operation, thereby unlocking the Sequencer. The bit is sticky: It can be cleared again by writing a 1b to this location. Writing a 0b has no effect.'
+    bit_offset: 22
+    bit_size: 1
+  - name: RAM_ECC_CORR
+    description: Overall correctable RAM SECDED EDC error detected status bit.
+    bit_offset: 23
+    bit_size: 1
+  - name: PROGRAM_PAGE
+    description: This field provides two page select bits for accessing the Sequencer program RAM through the Host interface when that is larger than 2K words. Value 00b selects page 0, the lowest page, value 01b selects page 1, etcetera.
+    bit_offset: 29
+    bit_size: 2
+  - name: RESET_FOR_SEQUENCER
+    description: reset for sequencer.
+    bit_offset: 31
+    bit_size: 1
+fieldset/PKA_SHIFT:
+  description: Bits to shift.
+  fields:
+  - name: BITS_TO_SHIFT
+    description: This register specifies the number of bits to shift the input vector in the range 0 to 31 during a Rshift or Lshift operation.
+    bit_offset: 0
+    bit_size: 5
+fieldset/PKA_SW_REV:
+  description: FW revision numbers, capabilities.
+  fields:
+  - name: FW_PATCH_LEVEL
+    description: 4 bits binary encoding of the firmware patch level, initial release will carry value zero. Patches are used to remove bugs without changing the functionality or interface of a module.
+    bit_offset: 16
+    bit_size: 4
+  - name: MINOR_FW_REVISION
+    description: 4 bits binary encoding of the minor firmware revision number.
+    bit_offset: 20
+    bit_size: 4
+  - name: MAJOR_FW_REVISION
+    description: 4 bits binary encoding of the major firmware revision number.
+    bit_offset: 24
+    bit_size: 4
+  - name: FIRMWARE_CAPABILITIES
+    description: 4 bits binary encoding for the functionality implemented in the firmware.
+    bit_offset: 28
+    bit_size: 4
+fieldset/PKCP_PRIO_CTRL:
+  description: PKCP or Sequencer RAM Access Priority Control.
+  fields:
+  - name: PKCP_RAM_PRIO
+    description: 0b = Sequencer has priority for accessing data RAM. 1b = PKCP has priority for accessing data RAM.
+    bit_offset: 0
+    bit_size: 1
+  - name: RAM_ECC_B0
+    description: Bit number for bit to flip in Bytes selected in field ram_ecc_test_0.
+    bit_offset: 8
+    bit_size: 3
+  - name: RAM_TEST_DUAL
+    description: Set this bit to 1b to produce dual errors, prior to setting ram_ecc_test. When this bit is enabled the next write to ram_ecc_test will set internal registers ram_ecc_test_0 and ram_ecc_test_1, When set to 0b, only ram_ecc_test_0 will be set.
+    bit_offset: 11
+    bit_size: 1
+  - name: RAM_ECC_B1
+    description: Bit number for bit to flip in Bytes selected in field ram_ecc_test_1.
+    bit_offset: 12
+    bit_size: 3
+  - name: RAM_TEST_ONCE
+    description: Writing 1b inserts errors only once, on the next write to the PKA Data RAM, all the ram_ecc_test bits will be reset to zero to prevent further error insertions.
+    bit_offset: 15
+    bit_size: 1
+  - name: RAM_ECC_TEST
+    description: Depending on ram_test_dual, internal registers ram_ecc_test_0 and ram_ecc_test_1 will be set, or only ram_ecc_test_0.
+    bit_offset: 16
+    bit_size: 16
+fieldset/PWREN:
+  description: Power enable.
+  fields:
+  - name: ENABLE
+    description: Enable the power.
+    bit_offset: 0
+    bit_size: 1
+fieldset/RSTCTL:
+  description: Reset Control.
+  fields:
+  - name: RESETASSERT
+    description: Assert reset to the peripheral.
+    bit_offset: 0
+    bit_size: 1
+  - name: RESETSTKYCLR
+    description: Clear the RESETSTKY bit in the STAT register.
+    bit_offset: 1
+    bit_size: 1
+fieldset/STAT:
+  description: Status Register.
+  fields:
+  - name: RESETSTKY
+    description: This bit indicates, if the peripheral was reset, since this bit was cleared by RESETSTKYCLR in the RSTCTL register.
+    bit_offset: 16
+    bit_size: 1

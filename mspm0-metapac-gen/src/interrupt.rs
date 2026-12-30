@@ -1,7 +1,6 @@
 use heck::ToPascalCase;
 use proc_macro2::{Ident, Literal, Span, TokenStream};
 use quote::quote;
-use std::array;
 
 use mspm0_data_types::{Chip, Interrupt};
 
@@ -9,11 +8,11 @@ pub fn generate(chip: &Chip) -> TokenStream {
     let interrupt_enum = interrupt_enum(chip);
     let group_enums = group_enums(chip);
     let rt_vectors = rt_vectors(chip);
+    let nvic_prio_bits = Literal::u32_unsuffixed(chip.nvic_prio_bits as u32);
 
     quote! {
-        // FIXME define this from metadata
         #[cfg(feature = "rt")]
-        pub const NVIC_PRIO_BITS: u32 = 2;
+        pub const NVIC_PRIO_BITS: u32 = #nvic_prio_bits;
         #interrupt_enum
         #group_enums
         #rt_vectors
@@ -100,9 +99,18 @@ fn group_enum(interrupt: &Interrupt) -> TokenStream {
 }
 
 fn rt_vectors(chip: &Chip) -> TokenStream {
-    let mut entries: [TokenStream; 32] = array::from_fn(|_| {
-        quote! { Vector { _reserved: 0 } }
-    });
+    let vector_count = chip
+        .interrupts
+        .values()
+        .filter(|i| i.num >= 0)
+        .map(|i| i.num as usize + 1)
+        .max()
+        .unwrap_or(32)
+        .max(32);
+
+    let mut entries: Vec<TokenStream> = (0..vector_count)
+        .map(|_| quote! { Vector { _reserved: 0 } })
+        .collect();
 
     for interrupt in chip.interrupts.values() {
         let name = Ident::new(&interrupt.name, Span::call_site());
@@ -129,10 +137,12 @@ fn rt_vectors(chip: &Chip) -> TokenStream {
     //     .filter(|interrupt| interrupt.group.is_some())
     //     .map(|group| rt_interrupt_group(&group.nvic.name, group.group.as_ref().unwrap()));
 
+    let vector_count_lit = Literal::usize_unsuffixed(vector_count);
+
     quote! {
         #[cfg(feature = "rt")]
         mod _vectors {
-            extern "C" {
+            unsafe extern "C" {
                 #(#fns)*
             }
 
@@ -142,9 +152,9 @@ fn rt_vectors(chip: &Chip) -> TokenStream {
                 _reserved : u32,
             }
 
-            #[link_section = ".vector_table.interrupts"]
-            #[no_mangle]
-            pub static __INTERRUPTS: [Vector; 32] = [
+            #[unsafe(link_section = ".vector_table.interrupts")]
+            #[unsafe(no_mangle)]
+            pub static __INTERRUPTS: [Vector; #vector_count_lit] = [
                 #(#entries),*
             ];
         }

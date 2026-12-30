@@ -47,6 +47,14 @@ pub struct Chip {
     ///
     /// This is requried because we use a single adc_v1 pac for all chips.
     pub adc_vrsel: u8,
+
+    /// Number of NVIC priority bits implemented by the core.
+    #[serde(default = "default_nvic_prio_bits")]
+    pub nvic_prio_bits: u8,
+}
+
+fn default_nvic_prio_bits() -> u8 {
+    2
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -114,7 +122,11 @@ pub enum PeripheralType {
 
     Debugss,
 
+    Dftss,
+
     Dma,
+
+    Eam,
 
     Event,
 
@@ -124,9 +136,13 @@ pub enum PeripheralType {
 
     FlashCtl,
 
+    Fri,
+
     GpAmp,
 
     Gpio,
+
+    Gsc,
 
     I2c,
 
@@ -144,11 +160,19 @@ pub enum PeripheralType {
 
     Mathacl,
 
+    Memcfg,
+
     Npu,
 
     Opa,
 
+    Pka,
+
+    Qspi,
+
     Rtc,
+
+    Shaw,
 
     /// Signal generator subsystem, whose instances sysconfig names `SPGx`.
     Spgss,
@@ -168,6 +192,14 @@ pub enum PeripheralType {
     Uart,
 
     Unicomm,
+
+    UnicommI2cc,
+
+    UnicommI2ct,
+
+    UnicommSpi,
+
+    UnicommUart,
 
     Usbfs,
 
@@ -191,12 +223,16 @@ impl fmt::Display for PeripheralType {
             PeripheralType::Crc => "crc",
             PeripheralType::Dac => "dac",
             PeripheralType::Debugss => "debugss",
+            PeripheralType::Dftss => "dftss",
             PeripheralType::Dma => "dma",
+            PeripheralType::Eam => "eam",
             PeripheralType::Event => "event",
             PeripheralType::FactoryRegion => "factoryregion",
             PeripheralType::FlashCtl => "flashctl",
+            PeripheralType::Fri => "fri",
             PeripheralType::GpAmp => "gpamp",
             PeripheralType::Gpio => "gpio",
+            PeripheralType::Gsc => "gsc",
             PeripheralType::I2c => "i2c",
             PeripheralType::I2s => "i2s",
             PeripheralType::Iomux => "iomux",
@@ -205,9 +241,13 @@ impl fmt::Display for PeripheralType {
             PeripheralType::Lcd => "lcd",
             PeripheralType::Lfss => "lfss",
             PeripheralType::Mathacl => "mathacl",
+            PeripheralType::Memcfg => "memcfg",
             PeripheralType::Npu => "npu",
             PeripheralType::Opa => "opa",
+            PeripheralType::Pka => "pka",
+            PeripheralType::Qspi => "qspi",
             PeripheralType::Rtc => "rtc",
+            PeripheralType::Shaw => "shaw",
             PeripheralType::Spgss => "spgss",
             PeripheralType::Spi => "spi",
             PeripheralType::Sysctl => "sysctl",
@@ -215,6 +255,10 @@ impl fmt::Display for PeripheralType {
             PeripheralType::Trng => "trng",
             PeripheralType::Uart => "uart",
             PeripheralType::Unicomm => "unicomm",
+            PeripheralType::UnicommI2cc => "unicomm_i2cc",
+            PeripheralType::UnicommI2ct => "unicomm_i2ct",
+            PeripheralType::UnicommSpi => "unicomm_spi",
+            PeripheralType::UnicommUart => "unicomm_uart",
             PeripheralType::Usbfs => "usbfs",
             PeripheralType::Vref => "vref",
             PeripheralType::Wuc => "wuc",

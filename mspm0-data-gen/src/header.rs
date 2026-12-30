@@ -10,24 +10,44 @@ pub struct Headers {
 
 impl Headers {
     pub fn parse(data_sources: &Path) -> anyhow::Result<Self> {
-        let header_path = data_sources
-            .join("mspm0-sdk")
-            .join("source")
-            .join("ti")
-            .join("devices")
-            .join("msp")
-            .join("m0p");
-
         let mut headers = BTreeMap::new();
 
-        for header in glob::glob(&format!("{}/mspm0*.h", header_path.display())).unwrap() {
-            let header = header.unwrap();
-            // Two assignments to make the borrow checker happy
-            let name = header.components().next_back().unwrap().as_os_str();
-            let name = name.to_string_lossy();
+        let search_dirs = [
+            (
+                data_sources
+                    .join("mspm0-sdk")
+                    .join("source")
+                    .join("ti")
+                    .join("devices")
+                    .join("msp")
+                    .join("m0p"),
+                "mspm0*.h",
+            ),
+            (
+                data_sources
+                    .join("mspm33-sdk")
+                    .join("source")
+                    .join("ti")
+                    .join("devices")
+                    .join("msp")
+                    .join("m33"),
+                "mspm33*.h",
+            ),
+        ];
 
-            let name = name.split(".h").next().unwrap();
-            headers.insert(name.to_string(), Header::read(name, &header)?);
+        for (dir, pattern) in search_dirs {
+            if !dir.exists() {
+                continue;
+            }
+            for header in glob::glob(&format!("{}/{}", dir.display(), pattern)).unwrap() {
+                let header = header.unwrap();
+                // Two assignments to make the borrow checker happy
+                let name = header.components().next_back().unwrap().as_os_str();
+                let name = name.to_string_lossy();
+
+                let name = name.split(".h").next().unwrap();
+                headers.insert(name.to_string(), Header::read(name, &header)?);
+            }
         }
 
         Ok(Self { headers })
@@ -39,6 +59,8 @@ pub struct Header {
     pub peripheral_addresses: BTreeMap<String, u32>,
 
     pub irq_numbers: BTreeMap<i32, Vec<String>>,
+
+    pub nvic_prio_bits: u8,
     // TODO: flash info
     // TODO: Available IOMUX indices
     // TODO: PF values (for non-analog)
@@ -54,11 +76,35 @@ impl Header {
         // The Cortex-M0 only has 32 IRQs. This means that "interrupt groups" need to be resolved
         // for truly handling IRQs.
         let irq_numbers = Self::get_irq_numbers(chip_name, &content)?;
+        let nvic_prio_bits = Self::get_nvic_prio_bits(&content);
 
         Ok(Self {
             peripheral_addresses,
             irq_numbers,
+            nvic_prio_bits,
         })
+    }
+
+    fn get_nvic_prio_bits(content: &str) -> u8 {
+        static PRIO_BITS: LazyLock<Regex> = LazyLock::new(|| {
+            Regex::new(
+                r"(?m)^#define\s+__NVIC_PRIO_BITS\s+(?:0x(?<hex>[0-9A-Fa-f]+)|(?<dec>\d+))U?",
+            )
+            .unwrap()
+        });
+
+        PRIO_BITS
+            .captures(content)
+            .and_then(|c| {
+                if let Some(hex) = c.name("hex") {
+                    u8::from_str_radix(hex.as_str(), 16).ok()
+                } else if let Some(dec) = c.name("dec") {
+                    dec.as_str().parse::<u8>().ok()
+                } else {
+                    None
+                }
+            })
+            .unwrap_or(2)
     }
 
     fn get_peripheral_addresses(

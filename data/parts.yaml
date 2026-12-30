@@ -809,3 +809,46 @@ families:
     - PN
     - PT
     - RGZ
+
+## MSPM33 C Series
+- family: mspm33c321x
+  datasheet_url: https://www.ti.com/lit/gpn/mspm33c321a
+  reference_manual_url: https://www.ti.com/lit/pdf/slau985
+  errata_url: ""
+  adc_vrsel: VDD_INTREF_EXTREF
+  part_numbers:
+  - name: mspm33c3219
+    memory:
+    - name: FLASH
+      length: 512
+      address: 0x10000000
+    - name: RAM
+      length: 256
+      address: 0x30000000
+    packages:
+    - PFA
+    - PM
+    - PN
+    - PNA
+    - PTE
+    - PZ
+    - RGZ
+    - ZAW
+
+  - name: mspm33c321a
+    memory:
+    - name: FLASH
+      length: 1024
+      address: 0x10000000
+    - name: RAM
+      length: 256
+      address: 0x30000000
+    packages:
+    - PFA
+    - PM
+    - PN
+    - PNA
+    - PTE
+    - PZ
+    - RGZ
+    - ZAW

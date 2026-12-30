@@ -1,0 +1,2038 @@
+block/SYSCTL:
+  description: MEM_MAP.
+  items:
+  - name: IIDX
+    description: SYSCTL interrupt index.
+    byte_offset: 4128
+    access: Read
+    fieldset: IIDX
+  - name: IMASK
+    description: SYSCTL interrupt mask.
+    byte_offset: 4136
+    fieldset: IMASK
+  - name: RIS
+    description: SYSCTL raw interrupt status.
+    byte_offset: 4144
+    access: Read
+    fieldset: RIS
+  - name: MIS
+    description: SYSCTL masked interrupt status.
+    byte_offset: 4152
+    access: Read
+    fieldset: MIS
+  - name: ISET
+    description: SYSCTL interrupt set.
+    byte_offset: 4160
+    access: Write
+    fieldset: ISET
+  - name: ICLR
+    description: SYSCTL interrupt clear.
+    byte_offset: 4168
+    access: Write
+    fieldset: ICLR
+  - name: NMIIIDX
+    description: NMI interrupt index.
+    byte_offset: 4176
+    access: Read
+    fieldset: NMIIIDX
+  - name: NMIRIS
+    description: NMI raw interrupt status.
+    byte_offset: 4192
+    access: Read
+    fieldset: NMIRIS
+  - name: NMIISET
+    description: NMI interrupt set.
+    byte_offset: 4208
+    access: Write
+    fieldset: NMIISET
+  - name: NMIICLR
+    description: NMI interrupt clear.
+    byte_offset: 4216
+    access: Write
+    fieldset: NMIICLR
+  - name: SYSOSCCFG
+    description: SYSOSC configuration.
+    byte_offset: 4352
+    fieldset: SYSOSCCFG
+  - name: MCLKCFG
+    description: Main clock (MCLK) configuration.
+    byte_offset: 4356
+    fieldset: MCLKCFG
+  - name: HSCLKEN
+    description: High-speed clock (HSCLK) source enable/disable.
+    byte_offset: 4360
+    fieldset: HSCLKEN
+  - name: HSCLKCFG
+    description: High-speed clock (HSCLK) source selection.
+    byte_offset: 4364
+    fieldset: HSCLKCFG
+  - name: HFCLKCLKCFG
+    description: High-frequency clock (HFCLK) configuration.
+    byte_offset: 4368
+    fieldset: HFCLKCLKCFG
+  - name: LFCLKCFG
+    description: Low frequency crystal oscillator (LFXT) configuration.
+    byte_offset: 4372
+    fieldset: LFCLKCFG
+  - name: SYSPLLCFG0
+    description: SYSPLL reference and output configuration.
+    byte_offset: 4384
+    fieldset: SYSPLLCFG0
+  - name: SYSPLLCFG1
+    description: SYSPLL reference and feedback divider.
+    byte_offset: 4388
+    fieldset: SYSPLLCFG1
+  - name: SYSPLLPARAM0
+    description: SYSPLL PARAM0 (load from FACTORY region).
+    byte_offset: 4392
+    fieldset: SYSPLLPARAM0
+  - name: SYSPLLPARAM1
+    description: SYSPLL PARAM1 (load from FACTORY region).
+    byte_offset: 4396
+    fieldset: SYSPLLPARAM1
+  - name: SYSPLLPARAM2
+    description: SYSPLL PARAM2 (load from FACTORY region).
+    byte_offset: 4400
+    fieldset: SYSPLLPARAM2
+  - name: SYSPLLLDOCTL
+    description: SYSPLL LDO CTL (load from FACTORY region).
+    byte_offset: 4404
+    fieldset: SYSPLLLDOCTL
+  - name: SYSPLLLDOPROG
+    description: SYSPLL LDO VOUT PROG (load from FACTORY region).
+    byte_offset: 4408
+    fieldset: SYSPLLLDOPROG
+  - name: GENCLKEN
+    description: General clock enable control.
+    byte_offset: 4412
+    fieldset: GENCLKEN
+  - name: GENCLKCFG
+    description: General clock configuration.
+    byte_offset: 4416
+    fieldset: GENCLKCFG
+  - name: PMODECFG
+    description: Power mode configuration.
+    byte_offset: 4420
+    fieldset: PMODECFG
+  - name: MLDOLPENCFG
+    description: LDO Configuration Control.
+    byte_offset: 4424
+    fieldset: MLDOLPENCFG
+  - name: FCC
+    description: Frequency clock counter (FCC) count.
+    byte_offset: 4432
+    access: Read
+    fieldset: FCC
+  - name: PMULDOSPARECTL
+    description: LDO Spare Control.
+    byte_offset: 4436
+    fieldset: PMULDOSPARECTL
+  - name: SYSCTL_ECO_REG1
+    description: Sysctl ECO Reg 1.
+    byte_offset: 4440
+  - name: SYSCTL_ECO_REG2
+    description: Sysctl ECO Reg 2.
+    byte_offset: 4444
+  - name: SRAMBOUNDARY
+    description: SRAM Write Boundary.
+    byte_offset: 4472
+  - name: SRAMBOUNDARYHIGH
+    description: SRAM Write Boundary High.
+    byte_offset: 4476
+  - name: SYSTEMCFG
+    description: System configuration.
+    byte_offset: 4480
+    fieldset: SYSTEMCFG
+  - name: SRAMCFG
+    description: System SRAM configuration.
+    byte_offset: 4484
+    fieldset: SRAMCFG
+  - name: WRITELOCK
+    description: SYSCTL register write lockout.
+    byte_offset: 4608
+    fieldset: WRITELOCK
+  - name: CLKSTATUS
+    description: Clock module (CKM) status.
+    byte_offset: 4612
+    access: Read
+    fieldset: CLKSTATUS
+  - name: SYSSTATUS
+    description: System status information.
+    byte_offset: 4616
+    access: Read
+    fieldset: SYSSTATUS
+  - name: DEDERRADDR
+    description: Memory DED Address.
+    byte_offset: 4620
+    access: Read
+  - name: RSTCAUSE
+    description: Reset cause.
+    byte_offset: 4640
+    access: Read
+    fieldset: RSTCAUSE
+  - name: RESETLEVEL
+    description: Reset level for application-triggered reset command.
+    byte_offset: 4864
+    fieldset: RESETLEVEL
+  - name: RESETCMD
+    description: Execute an application-triggered reset command.
+    byte_offset: 4868
+    access: Write
+    fieldset: RESETCMD
+  - name: BORTHRESHOLD
+    description: BOR threshold selection.
+    byte_offset: 4872
+    fieldset: BORTHRESHOLD
+  - name: BORCLRCMD
+    description: Set the BOR threshold.
+    byte_offset: 4876
+    access: Write
+    fieldset: BORCLRCMD
+  - name: SYSOSCFCLCTL
+    description: SYSOSC frequency correction loop (FCL) ROSC enable.
+    byte_offset: 4880
+    access: Write
+    fieldset: SYSOSCFCLCTL
+  - name: LFXTCTL
+    description: LFXT and LFCLK control.
+    byte_offset: 4884
+    access: Write
+    fieldset: LFXTCTL
+  - name: EXLFCTL
+    description: LFCLK_IN and LFCLK control.
+    byte_offset: 4888
+    access: Write
+    fieldset: EXLFCTL
+  - name: SHDNIOREL
+    description: SHUTDOWN IO release control.
+    byte_offset: 4892
+    access: Write
+    fieldset: SHDNIOREL
+  - name: EXRSTPIN
+    description: Disable the reset function of the NRST pin.
+    byte_offset: 4896
+    access: Write
+    fieldset: EXRSTPIN
+  - name: SYSSTATUSCLR
+    description: Clear sticky bits of SYSSTATUS.
+    byte_offset: 4900
+    access: Write
+    fieldset: SYSSTATUSCLR
+  - name: SWDCFG
+    description: Disable the SWD function on the SWD pins.
+    byte_offset: 4904
+    access: Write
+    fieldset: SWDCFG
+  - name: FCCCMD
+    description: Frequency clock counter start capture.
+    byte_offset: 4908
+    access: Write
+    fieldset: FCCCMD
+  - name: SHUTDNSTORE0
+    description: Shutdown storage memory (byte 0).
+    byte_offset: 5120
+    fieldset: SHUTDNSTORE0
+  - name: SHUTDNSTORE1
+    description: Shutdown storage memory (byte 1).
+    byte_offset: 5124
+    fieldset: SHUTDNSTORE1
+  - name: SHUTDNSTORE2
+    description: Shutdown storage memory (byte 2).
+    byte_offset: 5128
+    fieldset: SHUTDNSTORE2
+  - name: SHUTDNSTORE3
+    description: Shutdown storage memory (byte 3).
+    byte_offset: 5132
+    fieldset: SHUTDNSTORE3
+  - name: ADCSEQFRCGB
+    description: ADC Global Sequence Force.
+    byte_offset: 5136
+    fieldset: ADCSEQFRCGB
+  - name: ADCSEQFRCGBSEL
+    description: ADC Global Sequence Force Select.
+    byte_offset: 5140
+    fieldset: ADCSEQFRCGBSEL
+  - name: M33SPARESOCLOCK1
+    description: M33C1 Spare SOC LOCK Reg 1.
+    byte_offset: 5144
+  - name: M33SPARESOCLOCK2
+    description: M33C1 Spare SOC LOCK Reg 2.
+    byte_offset: 5148
+  - name: SYSCTL_READ_REG
+    description: Sysctl read only Reg.
+    byte_offset: 5152
+  - name: FWEPROTMAIN
+    description: 1 Sector Write-Erase per bit starting at address 0x0 of flash.
+    byte_offset: 12288
+  - name: FWPROTMAINDATA
+    description: Read-Write Protection for first 4 Sectors of Data Bank.
+    byte_offset: 12308
+    fieldset: FWPROTMAINDATA
+  - name: FRXPROTMAINSTART
+    description: Flash RX Protection Start Address.
+    byte_offset: 12312
+    fieldset: FRXPROTMAINSTART
+  - name: FRXPROTMAINEND
+    description: Flash RX Protection End Address.
+    byte_offset: 12316
+    fieldset: FRXPROTMAINEND
+  - name: FIPPROTMAINSTART
+    description: Flash IP Protection Start Address.
+    byte_offset: 12320
+    fieldset: FIPPROTMAINSTART
+  - name: FIPPROTMAINEND
+    description: Flash IP Protection End Address.
+    byte_offset: 12324
+    fieldset: FIPPROTMAINEND
+  - name: FLBANKSWPPOLICY
+    description: Flash Bank Swap Policy.
+    byte_offset: 12344
+    access: Write
+    fieldset: FLBANKSWPPOLICY
+  - name: FLBANKSWP
+    description: Flash MAIN bank address swap.
+    byte_offset: 12348
+    access: Write
+    fieldset: FLBANKSWP
+  - name: FWENABLE
+    description: Security Firewall Enable Register.
+    byte_offset: 12356
+    access: Write
+    fieldset: FWENABLE
+  - name: SECSTATUS
+    description: Security Configuration status.
+    byte_offset: 12360
+    access: Read
+    fieldset: SECSTATUS
+  - name: INITDONE
+    description: INITCODE PASS.
+    byte_offset: 12384
+    access: Write
+    fieldset: INITDONE
+fieldset/ADCSEQFRCGB:
+  description: ADC Global Sequence Force.
+  fields:
+  - name: SEQ0
+    description: Generate synchronous SW trigger for SEQ0.
+    bit_offset: 0
+    bit_size: 1
+  - name: SEQ1
+    description: Generate synchronous SW trigger for SEQ1.
+    bit_offset: 1
+    bit_size: 1
+  - name: SEQ2
+    description: Generate synchronous SW trigger for SEQ2.
+    bit_offset: 2
+    bit_size: 1
+  - name: SEQ3
+    description: Generate synchronous SW trigger for SEQ3.
+    bit_offset: 3
+    bit_size: 1
+fieldset/ADCSEQFRCGBSEL:
+  description: ADC Global Sequence Force Select.
+  fields:
+  - name: ADCA
+    description: Generate synchronous SW trigger for ADCA.
+    bit_offset: 0
+    bit_size: 1
+  - name: ADCB
+    description: Generate synchronous SW trigger for ADCB.
+    bit_offset: 1
+    bit_size: 1
+fieldset/BORCLRCMD:
+  description: Set the BOR threshold.
+  fields:
+  - name: GO
+    description: GO clears any prior BOR violation status indications and attempts to change the active BOR mode to that specified in the LEVEL field of the BORTHRESHOLD register.
+    bit_offset: 0
+    bit_size: 1
+fieldset/BORTHRESHOLD:
+  description: BOR threshold selection.
+  fields:
+  - name: LEVEL
+    description: LEVEL specifies the desired BOR threshold and BOR mode.
+    bit_offset: 0
+    bit_size: 2
+    enum: BORTHRESHOLD_LEVEL
+fieldset/CLKSTATUS:
+  description: Clock module (CKM) status.
+  fields:
+  - name: SYSOSCFREQ
+    description: SYSOSCFREQ indicates the current SYSOSC operating frequency.
+    bit_offset: 0
+    bit_size: 2
+    enum: SYSOSCFREQ
+  - name: HSCLKMUX
+    description: HSCLKMUX indicates if MCLK is currently sourced from the high-speed clock (HSCLK).
+    bit_offset: 4
+    bit_size: 1
+    enum: HSCLKMUX
+  - name: LFCLKMUX
+    description: LFCLKMUX indicates if LFCLK is sourced from the internal LFOSC, the low frequency crystal (LFXT), or the LFCLK_IN digital clock input.
+    bit_offset: 6
+    bit_size: 2
+    enum: LFCLKMUX
+  - name: HFCLKGOOD
+    description: HFCLKGOOD indicates that the HFCLK started correctly. When the HFXT is started or HFCLK_IN is selected as the HFCLK source, this bit will be set by hardware if a valid HFCLK is detected, and cleared if HFCLK is not operating within the expected range.
+    bit_offset: 8
+    bit_size: 1
+  - name: SYSPLLGOOD
+    description: SYSPLLGOOD indicates if the SYSPLL started correctly. When the SYSPLL is started, SYSPLLGOOD is cleared by hardware. After the startup settling time has expired, the SYSPLL status is tested. If the SYSPLL started successfully the SYSPLLGOOD bit is set, else it is left cleared.
+    bit_offset: 9
+    bit_size: 1
+  - name: LFXTGOOD
+    description: LFXTGOOD indicates if the LFXT started correctly. When the LFXT is started, LFXTGOOD is cleared by hardware. After the startup settling time has expired, the LFXT status is tested. If the LFXT started successfully the LFXTGOOD bit is set, else it is left cleared.
+    bit_offset: 10
+    bit_size: 1
+  - name: LFOSCGOOD
+    description: LFOSCGOOD indicates when the LFOSC startup has completed and the LFOSC is ready for use.
+    bit_offset: 11
+    bit_size: 1
+  - name: HSCLKSOFF
+    description: HSCLKSOFF is set when the high speed clock sources (SYSPLL, HFCLK) are disabled or dead. It is the logical AND of HFCLKOFF and SYSPLLOFF.
+    bit_offset: 12
+    bit_size: 1
+  - name: HFCLKOFF
+    description: HFCLKOFF indicates if the HFCLK is disabled or was dead at startup. When the HFCLK is started, HFCLKOFF is cleared by hardware. Following startup of the HFCLK, if the HFCLK startup monitor determines that the HFCLK was not started correctly, HFCLKOFF is set.
+    bit_offset: 13
+    bit_size: 1
+  - name: SYSPLLOFF
+    description: SYSPLLOFF indicates if the SYSPLL is disabled or was dead at startup. When the SYSPLL is started, SYSPLLOFF is cleared by hardware. Following startup of the SYSPLL, if the SYSPLL startup monitor determines that the SYSPLL was not started correctly, SYSPLLOFF is set.
+    bit_offset: 14
+    bit_size: 1
+  - name: CURHSCLKSEL
+    description: CURHSCLKSEL indicates the current clock source for HSCLK.
+    bit_offset: 16
+    bit_size: 1
+    enum: CURHSCLKSEL
+  - name: CURMCLKSEL
+    description: CURMCLKSEL indicates if MCLK is currently sourced from LFCLK.
+    bit_offset: 17
+    bit_size: 1
+  - name: HSCLKDEAD
+    description: HSCLKDEAD is set by hardware if the selected source for HSCLK was started but did not start successfully.
+    bit_offset: 20
+    bit_size: 1
+  - name: HSCLKGOOD
+    description: HSCLKGOOD is set by hardware if the selected clock source for HSCLK started successfully.
+    bit_offset: 21
+    bit_size: 1
+  - name: LFCLKFAIL
+    description: LFCLKFAIL indicates when the continous LFCLK monitor detects a LFXT or LFCLK_IN clock stuck failure.
+    bit_offset: 23
+    bit_size: 1
+  - name: FCLMODE
+    description: FCLMODE indicates if the SYSOSC frequency correction loop (FCL) is enabled.
+    bit_offset: 24
+    bit_size: 1
+  - name: FCCDONE
+    description: FCCDONE indicates when a frequency clock counter capture is complete.
+    bit_offset: 25
+    bit_size: 1
+  - name: HFCLKBLKUPD
+    description: HFCLKBLKUPD indicates when writes to the HFCLKCLKCFG register are blocked.
+    bit_offset: 28
+    bit_size: 1
+  - name: SYSPLLBLKUPD
+    description: SYSPLLBLKUPD indicates when writes to SYSPLLCFG0/1 and SYSPLLPARAM0/1 are blocked.
+    bit_offset: 29
+    bit_size: 1
+  - name: ANACLKERR
+    description: ANACLKERR is set when the device clock configuration does not support an enabled analog peripheral mode and the analog peripheral may not be functioning as expected.
+    bit_offset: 31
+    bit_size: 1
+fieldset/EXLFCTL:
+  description: LFCLK_IN and LFCLK control.
+  fields:
+  - name: SETUSEEXLF
+    description: Set SETUSEEXLF to switch LFCLK to the LFCLK_IN digital clock input. Once set, SETUSEEXLF remains set until the next BOOTRST.
+    bit_offset: 0
+    bit_size: 1
+fieldset/EXRSTPIN:
+  description: Disable the reset function of the NRST pin.
+  fields:
+  - name: DISABLE
+    description: Set DISABLE to disable the reset function of the NRST pin. Once set, this configuration is locked until the next POR.
+    bit_offset: 0
+    bit_size: 1
+fieldset/FCC:
+  description: Frequency clock counter (FCC) count.
+  fields:
+  - name: DATA
+    description: Frequency clock counter (FCC) count value.
+    bit_offset: 0
+    bit_size: 22
+fieldset/FCCCMD:
+  description: Frequency clock counter start capture.
+  fields:
+  - name: GO
+    description: Set GO to start a capture with the frequency clock counter (FCC).
+    bit_offset: 0
+    bit_size: 1
+fieldset/FIPPROTMAINEND:
+  description: Flash IP Protection End Address.
+  fields:
+  - name: ADDR
+    description: Not used.
+    bit_offset: 6
+    bit_size: 16
+fieldset/FIPPROTMAINSTART:
+  description: Flash IP Protection Start Address.
+  fields:
+  - name: ADDR
+    description: Not used.
+    bit_offset: 6
+    bit_size: 16
+fieldset/FLBANKSWP:
+  description: Flash MAIN bank address swap.
+  fields:
+  - name: USEUPPER
+    description: '1: Use Upper Bank as Logical 0.'
+    bit_offset: 0
+    bit_size: 1
+fieldset/FLBANKSWPPOLICY:
+  description: Flash Bank Swap Policy.
+  fields:
+  - name: DISABLE
+    description: '1: Disables Policy To Allow Flash Bank Swapping.'
+    bit_offset: 0
+    bit_size: 1
+fieldset/FRXPROTMAINEND:
+  description: Flash RX Protection End Address.
+  fields:
+  - name: ADDR
+    description: Not used.
+    bit_offset: 6
+    bit_size: 16
+fieldset/FRXPROTMAINSTART:
+  description: Flash RX Protection Start Address.
+  fields:
+  - name: ADDR
+    description: Not used.
+    bit_offset: 6
+    bit_size: 16
+fieldset/FWENABLE:
+  description: Security Firewall Enable Register.
+  fields:
+  - name: FLRXPROT
+    description: Not used.
+    bit_offset: 4
+    bit_size: 1
+  - name: FLIPPROT
+    description: Not used.
+    bit_offset: 6
+    bit_size: 1
+  - name: SRAMBOUNDARYLOCK
+    description: Not used.
+    bit_offset: 8
+    bit_size: 1
+fieldset/FWPROTMAINDATA:
+  description: Read-Write Protection for first 4 Sectors of Data Bank.
+  fields:
+  - name: DATA
+    description: Not used.
+    bit_offset: 0
+    bit_size: 8
+fieldset/GENCLKCFG:
+  description: General clock configuration.
+  fields:
+  - name: EXCLKSRC
+    description: EXCLKSRC selects the source for the CLK_OUT external clock output block. ULPCLK requires the CLK_OUT divider (EXCLKDIVEN) to be enabled.
+    bit_offset: 0
+    bit_size: 3
+    enum: EXCLKSRC
+  - name: EXCLKDIVVAL
+    description: EXCLKDIVVAL selects the divider value for the divider in the CLK_OUT external clock output block.
+    bit_offset: 4
+    bit_size: 3
+    enum: EXCLKDIVVAL
+  - name: EXCLKDIVEN
+    description: EXCLKDIVEN enables or disables the divider function of the CLK_OUT external clock output block.
+    bit_offset: 7
+    bit_size: 1
+  - name: CANCLKSRC
+    description: CANCLKSRC selects the CANCLK source.
+    bit_offset: 8
+    bit_size: 1
+    enum: CANCLKSRC
+  - name: FCCSELCLK
+    description: FCCSELCLK selectes the frequency clock counter (FCC) clock source.
+    bit_offset: 16
+    bit_size: 4
+    enum: FCCSELCLK
+  - name: FCCTRIGSRC
+    description: FCCTRIGSRC selects the frequency clock counter (FCC) trigger source.
+    bit_offset: 20
+    bit_size: 1
+    enum: FCCTRIGSRC
+  - name: FCCLVLTRIG
+    description: FCCLVLTRIG selects the frequency clock counter (FCC) trigger mode.
+    bit_offset: 21
+    bit_size: 1
+    enum: FCCLVLTRIG
+  - name: ANACPUMPCFG
+    description: ANACPUMPCFG selects the analog mux charge pump (VBOOST) enable method.
+    bit_offset: 22
+    bit_size: 2
+    enum: ANACPUMPCFG
+  - name: FCCTRIGCNT
+    description: FCCTRIGCNT specifies the number of trigger clock periods in the trigger window. FCCTRIGCNT=0h (one trigger clock period) up to 1Fh (32 trigger clock periods) may be specified.
+    bit_offset: 24
+    bit_size: 5
+  - name: FCCLFCLKSRC
+    description: FCCLFCLKSRC selects between SYSTEM LFCLK and EXTERNAL SOURCED LFCLK.
+    bit_offset: 29
+    bit_size: 1
+fieldset/GENCLKEN:
+  description: General clock enable control.
+  fields:
+  - name: EXCLKEN
+    description: EXCLKEN enables the CLK_OUT external clock output block.
+    bit_offset: 0
+    bit_size: 1
+  - name: EXTDIVMCLK
+    description: EXTDIVMCLK selects the divider value for the divider for the PLL Source MCLK.
+    bit_offset: 8
+    bit_size: 3
+    enum: EXTDIVMCLK
+  - name: MCLKEXTDIVEN
+    description: MCLKEXTDIVEN enables or disables the divider function of the PLL Source to MCLK.
+    bit_offset: 11
+    bit_size: 1
+  - name: EXTDIVCAN
+    description: EXTDIVCAN selects the divider value for the divider for the PLL Source to CAN.
+    bit_offset: 12
+    bit_size: 3
+    enum: EXTDIVCAN
+  - name: CANEXTDIVEN
+    description: CANEXTDIVEN enables or disables the divider function of the PLL Source to CAN.
+    bit_offset: 15
+    bit_size: 1
+  - name: I2SPLLCLKDIVCFG
+    description: I2SPLLCLKDIVCFG selects the divider value for the divider for the PLL Source to CAN.
+    bit_offset: 16
+    bit_size: 2
+    enum: I2SPLLCLKDIVCFG
+  - name: I2SPLLCLKDIVEN
+    description: I2SPLLCLKDIVEN enables or disables the divider function of the PLL Source to I2S.
+    bit_offset: 18
+    bit_size: 1
+fieldset/HFCLKCLKCFG:
+  description: High-frequency clock (HFCLK) configuration.
+  fields:
+  - name: HFXTTIME
+    description: HFXTTIME specifies the HFXT startup time in 64us resolution. If the HFCLK startup monitor is enabled (HFCLKFLTCHK), HFXT will be checked after this time expires.
+    bit_offset: 0
+    bit_size: 8
+    enum: HFXTTIME
+  - name: HFXTRSEL
+    description: HFXT Range Select.
+    bit_offset: 12
+    bit_size: 2
+    enum: HFXTRSEL
+  - name: HFCLKFLTCHK
+    description: HFCLKFLTCHK enables or disables the HFCLK startup monitor.
+    bit_offset: 28
+    bit_size: 1
+fieldset/HSCLKCFG:
+  description: High-speed clock (HSCLK) source selection.
+  fields:
+  - name: HSCLKSEL
+    description: HSCLKSEL selects the HSCLK source (SYSPLL or HFCLK).
+    bit_offset: 0
+    bit_size: 1
+    enum: HSCLKSEL
+fieldset/HSCLKEN:
+  description: High-speed clock (HSCLK) source enable/disable.
+  fields:
+  - name: HFXTEN
+    description: HFXTEN enables or disables the high frequency crystal oscillator (HFXT).
+    bit_offset: 0
+    bit_size: 1
+  - name: SYSPLLEN
+    description: SYSPLLEN enables or disables the system phase-lock loop (SYSPLL).
+    bit_offset: 8
+    bit_size: 1
+  - name: USEEXTHFCLK
+    description: USEEXTHFCLK selects the HFCLK_IN digital clock input to be the source for HFCLK. When disabled, HFXT is the HFCLK source and HFXTEN may be set. Do not set HFXTEN and USEEXTHFCLK simultaneously.
+    bit_offset: 16
+    bit_size: 1
+fieldset/ICLR:
+  description: SYSCTL interrupt clear.
+  fields:
+  - name: LFOSCGOOD
+    description: Clear the LFOSCGOOD interrupt.
+    bit_offset: 0
+    bit_size: 1
+  - name: ANACLKERR
+    description: Analog Clocking Consistency Error.
+    bit_offset: 1
+    bit_size: 1
+  - name: FLASHSEC
+    description: Flash Single Error Correct.
+    bit_offset: 2
+    bit_size: 1
+  - name: SRAMSEC
+    description: SRAM Single Error Correct.
+    bit_offset: 3
+    bit_size: 1
+  - name: LFXTGOOD
+    description: LFXT GOOD.
+    bit_offset: 4
+    bit_size: 1
+  - name: HFCLKGOOD
+    description: HFCLK GOOD.
+    bit_offset: 5
+    bit_size: 1
+  - name: SYSPLLGOOD
+    description: SYSPLL GOOD.
+    bit_offset: 6
+    bit_size: 1
+  - name: HSCLKGOOD
+    description: HSCLK GOOD.
+    bit_offset: 7
+    bit_size: 1
+fieldset/IIDX:
+  description: SYSCTL interrupt index.
+  fields:
+  - name: STAT
+    description: The SYSCTL interrupt index (IIDX) register generates a value corresponding to the highest priority pending interrupt source. This value may be used as an address offset for fast, deterministic handling in the interrupt service routine. A read of the IIDX register will clear the corresponding interrupt status in the RIS and MIS registers.
+    bit_offset: 0
+    bit_size: 4
+    enum: IIDX_STAT
+fieldset/IMASK:
+  description: SYSCTL interrupt mask.
+  fields:
+  - name: LFOSCGOOD
+    description: Enable or disable the LFOSCGOOD interrupt. LFOSCGOOD indicates that the LFOSC has started successfully.
+    bit_offset: 0
+    bit_size: 1
+  - name: ANACLKERR
+    description: Analog Clocking Consistency Error.
+    bit_offset: 1
+    bit_size: 1
+  - name: FLASHSEC
+    description: Flash Single Error Correct.
+    bit_offset: 2
+    bit_size: 1
+  - name: SRAMSEC
+    description: SRAM Single Error Correct.
+    bit_offset: 3
+    bit_size: 1
+  - name: LFXTGOOD
+    description: LFXT GOOD.
+    bit_offset: 4
+    bit_size: 1
+  - name: HFCLKGOOD
+    description: HFCLK GOOD.
+    bit_offset: 5
+    bit_size: 1
+  - name: SYSPLLGOOD
+    description: SYSPLL GOOD.
+    bit_offset: 6
+    bit_size: 1
+  - name: HSCLKGOOD
+    description: HSCLK GOOD.
+    bit_offset: 7
+    bit_size: 1
+fieldset/INITDONE:
+  description: INITCODE PASS.
+  fields:
+  - name: PASS
+    description: INITCODE writes 1 for PASS, left unwritten a timeout will occur if not blocked.
+    bit_offset: 0
+    bit_size: 1
+fieldset/ISET:
+  description: SYSCTL interrupt set.
+  fields:
+  - name: LFOSCGOOD
+    description: Set the LFOSCGOOD interrupt.
+    bit_offset: 0
+    bit_size: 1
+  - name: ANACLKERR
+    description: Analog Clocking Consistency Error.
+    bit_offset: 1
+    bit_size: 1
+  - name: FLASHSEC
+    description: Flash Single Error Correct.
+    bit_offset: 2
+    bit_size: 1
+  - name: SRAMSEC
+    description: SRAM Single Error Correct.
+    bit_offset: 3
+    bit_size: 1
+  - name: LFXTGOOD
+    description: LFXT GOOD.
+    bit_offset: 4
+    bit_size: 1
+  - name: HFCLKGOOD
+    description: HFCLK GOOD.
+    bit_offset: 5
+    bit_size: 1
+  - name: SYSPLLGOOD
+    description: SYSPLL GOOD.
+    bit_offset: 6
+    bit_size: 1
+  - name: HSCLKGOOD
+    description: HSCLK GOOD.
+    bit_offset: 7
+    bit_size: 1
+fieldset/LFCLKCFG:
+  description: Low frequency crystal oscillator (LFXT) configuration.
+  fields:
+  - name: XT1DRIVE
+    description: XT1DRIVE selects the low frequency crystal oscillator (LFXT) drive strength.
+    bit_offset: 0
+    bit_size: 2
+    enum: XT1DRIVE
+  - name: MONITOR
+    description: MONITOR enables or disables the LFCLK monitor, which continuously checks LFXT or LFCLK_IN for a clock stuck fault.
+    bit_offset: 4
+    bit_size: 1
+  - name: LOWCAP
+    description: LOWCAP controls the low-power LFXT mode. When the LFXT load capacitance is less than 3pf, LOWCAP may be set for reduced power consumption.
+    bit_offset: 8
+    bit_size: 1
+fieldset/LFXTCTL:
+  description: LFXT and LFCLK control.
+  fields:
+  - name: STARTLFXT
+    description: Set STARTLFXT to start the low frequency crystal oscillator (LFXT). Once set, STARTLFXT remains set until the next BOOTRST.
+    bit_offset: 0
+    bit_size: 1
+  - name: SETUSELFXT
+    description: Set SETUSELFXT to switch LFCLK to LFXT. Once set, SETUSELFXT remains set until the next BOOTRST.
+    bit_offset: 1
+    bit_size: 1
+fieldset/MCLKCFG:
+  description: Main clock (MCLK) configuration.
+  fields:
+  - name: USEMFTICK
+    description: USEMFTICK specifies whether the 4MHz constant-rate clock (MFCLK) to peripherals is enabled or disabled. When enabled, MDIV must be disabled (set to 0h=/1).
+    bit_offset: 12
+    bit_size: 1
+  - name: USEHSCLK
+    description: USEHSCLK, together with USELFCLK, sets the MCLK source policy. Set USEHSCLK to use HSCLK (HFCLK or SYSPLL) as the MCLK source in RUN and SLEEP modes.
+    bit_offset: 16
+    bit_size: 1
+  - name: STOPCLKSTBY
+    description: STOPCLKSTBY sets the STANDBY mode policy (STANDBY0 or STANDBY1). When set, ULPCLK and LFCLK are disabled to all peripherals in STANDBY mode, with the exception of TIMG0 and TIMG1 which continue to run. Wake-up is only possible via an asynchronous fast clock request.
+    bit_offset: 21
+    bit_size: 1
+  - name: MCLKDEADCHK
+    description: MCLKDEADCHK enables or disables the continuous MCLK dead check monitor. LFCLK must be running before MCLKDEADCHK is enabled.
+    bit_offset: 22
+    bit_size: 1
+  - name: MCLKDIVCFG
+    description: MCLK Divider Configuration bits [1:0] are defined as MCLK4 is Bypass, MCLK2 is Bypass.
+    bit_offset: 24
+    bit_size: 3
+    enum: MCLKDIVCFG
+fieldset/MIS:
+  description: SYSCTL masked interrupt status.
+  fields:
+  - name: LFOSCGOOD
+    description: Masked status of the LFOSCGOOD interrupt.
+    bit_offset: 0
+    bit_size: 1
+  - name: ANACLKERR
+    description: Analog Clocking Consistency Error.
+    bit_offset: 1
+    bit_size: 1
+  - name: FLASHSEC
+    description: Flash Single Error Correct.
+    bit_offset: 2
+    bit_size: 1
+  - name: SRAMSEC
+    description: SRAM Single Error Correct.
+    bit_offset: 3
+    bit_size: 1
+  - name: LFXTGOOD
+    description: LFXT GOOD.
+    bit_offset: 4
+    bit_size: 1
+  - name: HFCLKGOOD
+    description: HFCLK GOOD.
+    bit_offset: 5
+    bit_size: 1
+  - name: SYSPLLGOOD
+    description: SYSPLL GOOD.
+    bit_offset: 6
+    bit_size: 1
+  - name: HSCLKGOOD
+    description: HSCLK GOOD.
+    bit_offset: 7
+    bit_size: 1
+fieldset/MLDOLPENCFG:
+  description: LDO Configuration Control.
+  fields:
+  - name: CVLODIS
+    description: Control to disable lowering the core voltage for STOP and STANDBY.
+    bit_offset: 0
+    bit_size: 1
+  - name: SVBPRETDIS
+    description: Control to disable the disconnect of core LDO from retention for STOP and STANDBY.
+    bit_offset: 8
+    bit_size: 1
+fieldset/NMIICLR:
+  description: NMI interrupt clear.
+  fields:
+  - name: BORLVL
+    description: Clr the BORLVL NMI.
+    bit_offset: 0
+    bit_size: 1
+  - name: WWDT0
+    description: Watch Dog 0 Fault.
+    bit_offset: 1
+    bit_size: 1
+  - name: SECURITY
+    description: Security Fault.
+    bit_offset: 2
+    bit_size: 1
+  - name: LFCLKFAIL
+    description: LFXT-EXLF Monitor Fail.
+    bit_offset: 3
+    bit_size: 1
+  - name: FLASHDED
+    description: Flash Double Error Detect.
+    bit_offset: 4
+    bit_size: 1
+  - name: SRAMDED
+    description: SRAM Double Error Detect.
+    bit_offset: 5
+    bit_size: 1
+  - name: VBATDN
+    description: VBAT Power Off.
+    bit_offset: 6
+    bit_size: 1
+  - name: VBATUP
+    description: VBAT Power On.
+    bit_offset: 7
+    bit_size: 1
+fieldset/NMIIIDX:
+  description: NMI interrupt index.
+  fields:
+  - name: STAT
+    description: The NMI interrupt index (NMIIIDX) register generates a value corresponding to the highest priority pending NMI source. This value may be used as an address offset for fast, deterministic handling in the NMI service routine. A read of the NMIIIDX register will clear the corresponding interrupt status in the NMIRIS register.
+    bit_offset: 0
+    bit_size: 4
+    enum: NMIIIDX_STAT
+fieldset/NMIISET:
+  description: NMI interrupt set.
+  fields:
+  - name: BORLVL
+    description: Set the BORLVL NMI.
+    bit_offset: 0
+    bit_size: 1
+  - name: WWDT0
+    description: Watch Dog 0 Fault.
+    bit_offset: 1
+    bit_size: 1
+  - name: SECURITY
+    description: Security Fault.
+    bit_offset: 2
+    bit_size: 1
+  - name: LFCLKFAIL
+    description: LFXT-EXLF Monitor Fail.
+    bit_offset: 3
+    bit_size: 1
+  - name: FLASHDED
+    description: Flash Double Error Detect.
+    bit_offset: 4
+    bit_size: 1
+  - name: SRAMDED
+    description: SRAM Double Error Detect.
+    bit_offset: 5
+    bit_size: 1
+  - name: VBATDN
+    description: VBAT Power Off.
+    bit_offset: 6
+    bit_size: 1
+  - name: VBATUP
+    description: VBAT Power On.
+    bit_offset: 7
+    bit_size: 1
+fieldset/NMIRIS:
+  description: NMI raw interrupt status.
+  fields:
+  - name: BORLVL
+    description: Raw status of the BORLVL NMI.
+    bit_offset: 0
+    bit_size: 1
+  - name: WWDT0
+    description: Watch Dog 0 Fault.
+    bit_offset: 1
+    bit_size: 1
+  - name: SECURITY
+    description: Security Fault.
+    bit_offset: 2
+    bit_size: 1
+  - name: LFCLKFAIL
+    description: LFXT-EXLF Monitor Fail.
+    bit_offset: 3
+    bit_size: 1
+  - name: FLASHDED
+    description: Flash Double Error Detect.
+    bit_offset: 4
+    bit_size: 1
+  - name: SRAMDED
+    description: SRAM Double Error Detect.
+    bit_offset: 5
+    bit_size: 1
+  - name: VBATDN
+    description: VBAT Power Off.
+    bit_offset: 6
+    bit_size: 1
+  - name: VBATUP
+    description: VBAT Power On.
+    bit_offset: 7
+    bit_size: 1
+fieldset/PMODECFG:
+  description: Power mode configuration.
+  fields:
+  - name: DSLEEP
+    description: DSLEEP selects the operating mode to enter upon a DEEPSLEEP request from the CPU.
+    bit_offset: 0
+    bit_size: 2
+    enum: DSLEEP
+fieldset/PMULDOSPARECTL:
+  description: LDO Spare Control.
+  fields:
+  - name: sparectrl
+    description: Spare PMU LDO control for M33.
+    bit_offset: 0
+    bit_size: 4
+fieldset/RESETCMD:
+  description: Execute an application-triggered reset command.
+  fields:
+  - name: GO
+    description: Execute the reset specified in RESETLEVEL.LEVEL. Must be written together with the KEY.
+    bit_offset: 0
+    bit_size: 1
+fieldset/RESETLEVEL:
+  description: Reset level for application-triggered reset command.
+  fields:
+  - name: LEVEL
+    description: LEVEL is used to specify the type of reset to be issued when RESETCMD is set to generate a software triggered reset.
+    bit_offset: 0
+    bit_size: 3
+    enum: RESETLEVEL_LEVEL
+fieldset/RIS:
+  description: SYSCTL raw interrupt status.
+  fields:
+  - name: LFOSCGOOD
+    description: Raw status of the LFOSCGOOD interrupt.
+    bit_offset: 0
+    bit_size: 1
+  - name: ANACLKERR
+    description: Analog Clocking Consistency Error.
+    bit_offset: 1
+    bit_size: 1
+  - name: FLASHSEC
+    description: Flash Single Error Correct.
+    bit_offset: 2
+    bit_size: 1
+  - name: SRAMSEC
+    description: SRAM Single Error Correct.
+    bit_offset: 3
+    bit_size: 1
+  - name: LFXTGOOD
+    description: LFXT GOOD.
+    bit_offset: 4
+    bit_size: 1
+  - name: HFCLKGOOD
+    description: HFCLK GOOD.
+    bit_offset: 5
+    bit_size: 1
+  - name: SYSPLLGOOD
+    description: SYSPLL GOOD.
+    bit_offset: 6
+    bit_size: 1
+  - name: HSCLKGOOD
+    description: HSCLK GOOD.
+    bit_offset: 7
+    bit_size: 1
+fieldset/RSTCAUSE:
+  description: Reset cause.
+  fields:
+  - name: ID
+    description: ID is a read-to-clear field which indicates the lowest level reset cause since the last read.
+    bit_offset: 0
+    bit_size: 5
+    enum: ID
+fieldset/SECSTATUS:
+  description: Security Configuration status.
+  fields:
+  - name: INITDONE
+    description: '1: CSC has been completed.'
+    bit_offset: 0
+    bit_size: 1
+  - name: CSCEXISTS
+    description: '1: CSC Exists in the system.'
+    bit_offset: 2
+    bit_size: 1
+  - name: FLRXPROT
+    description: Not used.
+    bit_offset: 4
+    bit_size: 1
+  - name: FLIPPROT
+    description: Not used.
+    bit_offset: 6
+    bit_size: 1
+  - name: SRAMBOUNDARYLOCK
+    description: Not used.
+    bit_offset: 8
+    bit_size: 1
+  - name: FLBANKSWPPOLICY
+    description: '1: Upper and Lower Banks allowed to be swapped.'
+    bit_offset: 10
+    bit_size: 1
+  - name: FLBANKSWP
+    description: '1: Upper and Lower Banks have been swapped.'
+    bit_offset: 12
+    bit_size: 1
+fieldset/SHDNIOREL:
+  description: SHUTDOWN IO release control.
+  fields:
+  - name: RELEASE
+    description: Set RELEASE to release the IO after a SHUTDOWN mode exit.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHUTDNSTORE0:
+  description: Shutdown storage memory (byte 0).
+  fields:
+  - name: DATA
+    description: Shutdown storage byte 0.
+    bit_offset: 0
+    bit_size: 8
+fieldset/SHUTDNSTORE1:
+  description: Shutdown storage memory (byte 1).
+  fields:
+  - name: DATA
+    description: Shutdown storage byte 1.
+    bit_offset: 0
+    bit_size: 8
+fieldset/SHUTDNSTORE2:
+  description: Shutdown storage memory (byte 2).
+  fields:
+  - name: DATA
+    description: Shutdown storage byte 2.
+    bit_offset: 0
+    bit_size: 8
+fieldset/SHUTDNSTORE3:
+  description: Shutdown storage memory (byte 3).
+  fields:
+  - name: DATA
+    description: Shutdown storage byte 3.
+    bit_offset: 0
+    bit_size: 8
+fieldset/SRAMCFG:
+  description: System SRAM configuration.
+  fields:
+  - name: BANKINITDIS1
+    description: SRAM BANK1 Initialization.
+    bit_offset: 17
+    bit_size: 1
+  - name: BANKINITDIS2
+    description: SRAM BANK2 Initialization.
+    bit_offset: 18
+    bit_size: 1
+  - name: BANKINITDIS3
+    description: SRAM BANK3 Initialization.
+    bit_offset: 19
+    bit_size: 1
+fieldset/SWDCFG:
+  description: Disable the SWD function on the SWD pins.
+  fields:
+  - name: DISABLE
+    description: Set DISABLE to disable the SWD function on SWD pins, allowing the SWD pins to be used as GPIO.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SYSOSCCFG:
+  description: SYSOSC configuration.
+  fields:
+  - name: FREQ
+    description: Target operating frequency for the system oscillator (SYSOSC).
+    bit_offset: 0
+    bit_size: 2
+    enum: FREQ
+  - name: BLOCKASYNCALL
+    description: BLOCKASYNCALL may be used to mask block all asynchronous fast clock requests, preventing hardware from dynamically changing the active clock configuration when operating in a given mode.
+    bit_offset: 16
+    bit_size: 1
+  - name: FASTCPUEVENT
+    description: if disabled CPU will not wakeup and continue in STANDBY.
+    bit_offset: 17
+    bit_size: 1
+fieldset/SYSOSCFCLCTL:
+  description: SYSOSC frequency correction loop (FCL) ROSC enable.
+  fields:
+  - name: SETUSEFCL
+    description: Set SETUSEFCL to enable the frequency correction loop in SYSOSC. Once enabled, this state is locked until the next BOOTRST.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SYSPLLCFG0:
+  description: SYSPLL reference and output configuration.
+  fields:
+  - name: SYSPLLREF
+    description: SYSPLLREF selects the system PLL (SYSPLL) reference clock source.
+    bit_offset: 0
+    bit_size: 1
+    enum: SYSPLLREF
+  - name: MCLK2XVCO
+    description: MCLK2XVCO selects the SYSPLL output which is sent to the HSCLK mux for use by MCLK.
+    bit_offset: 1
+    bit_size: 1
+  - name: ENABLECLK0
+    description: ENABLECLK0 enables or disables the SYSPLLCLK0 output.
+    bit_offset: 4
+    bit_size: 1
+  - name: ENABLECLK1
+    description: ENABLECLK1 enables or disables the SYSPLLCLK1 output.
+    bit_offset: 5
+    bit_size: 1
+  - name: ENABLECLK2X
+    description: ENABLECLK2X enables or disables the SYSPLLCLK2X output.
+    bit_offset: 6
+    bit_size: 1
+  - name: RDIVCLK2X
+    description: RDIVCLK2X sets the final divider for the SYSPLLCLK2X output.
+    bit_offset: 8
+    bit_size: 4
+    enum: RDIVCLK2X
+  - name: RDIVCLK1
+    description: RDIVCLK1 sets the final divider for the SYSPLLCLK1 output.
+    bit_offset: 12
+    bit_size: 4
+    enum: RDIVCLK1
+  - name: RDIVCLK0
+    description: RDIVCLK0 sets the final divider for the SYSPLLCLK0 output.
+    bit_offset: 16
+    bit_size: 4
+    enum: RDIVCLK0
+fieldset/SYSPLLCFG1:
+  description: SYSPLL reference and feedback divider.
+  fields:
+  - name: PDIV
+    description: PDIV selects the SYSPLL reference clock prescale divider.
+    bit_offset: 0
+    bit_size: 2
+    enum: PDIV
+  - name: QDIV
+    description: QDIV selects the SYSPLL feedback path divider.
+    bit_offset: 8
+    bit_size: 7
+    enum: QDIV
+fieldset/SYSPLLLDOCTL:
+  description: SYSPLL LDO CTL (load from FACTORY region).
+  fields:
+  - name: LDOCTLLOWV
+    description: LDO Configurability.
+    bit_offset: 0
+    bit_size: 16
+fieldset/SYSPLLLDOPROG:
+  description: SYSPLL LDO VOUT PROG (load from FACTORY region).
+  fields:
+  - name: LDOVOUTPROGLOWV
+    description: HPLL LDO Vout Prog.
+    bit_offset: 0
+    bit_size: 3
+fieldset/SYSPLLPARAM0:
+  description: SYSPLL PARAM0 (load from FACTORY region).
+  fields:
+  - name: STARTTIME
+    description: Startup time from enable to locked clock, in 1us resolution.
+    bit_offset: 0
+    bit_size: 7
+  - name: STARTTIMELP
+    description: Startup time from low power mode exit to locked clock, in 1us resolution.
+    bit_offset: 8
+    bit_size: 7
+  - name: CPCURRENT
+    description: Charge pump current.
+    bit_offset: 16
+    bit_size: 6
+  - name: CAPBVAL
+    description: Override value for Cap B.
+    bit_offset: 24
+    bit_size: 5
+  - name: CAPBOVERRIDE
+    description: CAPBOVERRIDE controls the override for Cap B.
+    bit_offset: 31
+    bit_size: 1
+fieldset/SYSPLLPARAM1:
+  description: SYSPLL PARAM1 (load from FACTORY region).
+  fields:
+  - name: LPFCAPA
+    description: Loop filter Cap A.
+    bit_offset: 0
+    bit_size: 5
+  - name: LPFRESA
+    description: Loop filter Res A.
+    bit_offset: 8
+    bit_size: 10
+  - name: LPFRESC
+    description: Loop filter Res C.
+    bit_offset: 24
+    bit_size: 8
+fieldset/SYSPLLPARAM2:
+  description: SYSPLL PARAM2 (load from FACTORY region).
+  fields:
+  - name: LPFCAPC
+    description: Loop filter Cap C.
+    bit_offset: 0
+    bit_size: 2
+  - name: RNGFIXVCOIBIASCFG
+    description: 0 value for Temperature Compensation R addition.
+    bit_offset: 3
+    bit_size: 1
+fieldset/SYSSTATUS:
+  description: System status information.
+  fields:
+  - name: FLASHDED
+    description: FLASHDED indicates if a flash ECC double bit error was detected (DED).
+    bit_offset: 0
+    bit_size: 1
+  - name: FLASHSEC
+    description: FLASHSEC indicates if a flash ECC single bit error was detected and corrected (SEC).
+    bit_offset: 1
+    bit_size: 1
+  - name: BORCURTHRESHOLD
+    description: BORCURTHRESHOLD indicates the active brown-out reset supply monitor configuration.
+    bit_offset: 2
+    bit_size: 2
+    enum: BORCURTHRESHOLD
+  - name: BORLVL
+    description: BORLVL indicates if a BOR event occured and the BOR threshold was switched to BOR0 by hardware.
+    bit_offset: 4
+    bit_size: 1
+  - name: ANACPUMPGOOD
+    description: ANACPUMPGOOD is set by hardware when the VBOOST analog mux charge pump is ready.
+    bit_offset: 5
+    bit_size: 1
+  - name: PMUIREFGOOD
+    description: PMUIREFGOOD is set by hardware when the PMU current reference is ready.
+    bit_offset: 6
+    bit_size: 1
+  - name: VBATGOOD
+    description: VBATGOOD is set by hardware when the VBAT Power Domain is valid.
+    bit_offset: 7
+    bit_size: 1
+  - name: MCAN0READY
+    description: MCAN0READY indicates when the MCAN0 peripheral is ready.
+    bit_offset: 8
+    bit_size: 1
+  - name: MCAN1READY
+    description: MCAN1READY indicates when the MCAN1 peripheral is ready.
+    bit_offset: 9
+    bit_size: 1
+  - name: EXTRSTPINDIS
+    description: EXTRSTPINDIS indicates when user has disabled the use of external reset pin.
+    bit_offset: 12
+    bit_size: 1
+  - name: SWDCFGDIS
+    description: SWDCFGDIS indicates when user has disabled the use of SWD Port.
+    bit_offset: 13
+    bit_size: 1
+  - name: SHDNIOLOCK
+    description: SHDNIOLOCK indicates when IO is locked due to SHUTDOWN.
+    bit_offset: 14
+    bit_size: 1
+  - name: PKAREADY
+    description: PKAREADY indicates when the PKA peripheral is ready.
+    bit_offset: 16
+    bit_size: 1
+  - name: SRAMBANK1READY
+    description: SRAM BANK1 READY STATE.
+    bit_offset: 17
+    bit_size: 1
+  - name: SRAMBANK2READY
+    description: SRAM BANK2 READY STATE.
+    bit_offset: 18
+    bit_size: 1
+  - name: SRAMBANK3READY
+    description: SRAM BANK3 READY STATE.
+    bit_offset: 19
+    bit_size: 1
+  - name: REBOOTATTEMPTS
+    description: REBOOTATTEMPTS indicates the number of boot attempts taken before the user application starts.
+    bit_offset: 30
+    bit_size: 2
+fieldset/SYSSTATUSCLR:
+  description: Clear sticky bits of SYSSTATUS.
+  fields:
+  - name: ALLECC
+    description: Set ALLECC to clear all ECC related SYSSTATUS indicators.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SYSTEMCFG:
+  description: System configuration.
+  fields:
+  - name: WWDTLP0RSTDIS
+    description: WWDTLP0RSTDIS specifies whether a WWDT Error Event will trigger a BOOTRST or an NMI.
+    bit_offset: 0
+    bit_size: 1
+  - name: FLASHECCRSTDIS
+    description: FLASHECCRSTDIS specifies whether a flash ECC double error detect (DED) will trigger a SYSRST or an NMI.
+    bit_offset: 2
+    bit_size: 1
+  - name: SUPERCAPEN
+    description: SUPERCAP specifies whether the battery backup system can be powered by a SUPERCAP.
+    bit_offset: 8
+    bit_size: 1
+fieldset/WRITELOCK:
+  description: SYSCTL register write lockout.
+  fields:
+  - name: ACTIVE
+    description: ACTIVE controls whether critical SYSCTL registers are write protected or not.
+    bit_offset: 0
+    bit_size: 1
+enum/ANACPUMPCFG:
+  bit_size: 2
+  variants:
+  - name: ONDEMAND
+    description: VBOOST is enabled on request from a COMP, GPAMP, or OPA.
+    value: 0
+  - name: ONACTIVE
+    description: VBOOST is enabled when the device is in RUN or SLEEP mode, or when a COMP/GPAMP/OPA is enabled.
+    value: 1
+  - name: ONALWAYS
+    description: VBOOST is always enabled.
+    value: 2
+enum/BORCURTHRESHOLD:
+  bit_size: 2
+  variants:
+  - name: BORMIN
+    description: Default minimum threshold; a BOR0- violation triggers a BOR.
+    value: 0
+  - name: BORLEVEL1
+    description: A BOR1- violation generates a BORLVL interrupt.
+    value: 1
+  - name: BORLEVEL2
+    description: A BOR2- violation generates a BORLVL interrupt.
+    value: 2
+  - name: BORLEVEL3
+    description: A BOR3- violation generates a BORLVL interrupt.
+    value: 3
+enum/BORTHRESHOLD_LEVEL:
+  bit_size: 2
+  variants:
+  - name: BORMIN
+    description: Default minimum threshold; a BOR0- violation triggers a BOR.
+    value: 0
+  - name: BORLEVEL1
+    description: A BOR1- violation generates a BORLVL interrupt.
+    value: 1
+  - name: BORLEVEL2
+    description: A BOR2- violation generates a BORLVL interrupt.
+    value: 2
+  - name: BORLEVEL3
+    description: A BOR3- violation generates a BORLVL interrupt.
+    value: 3
+enum/CANCLKSRC:
+  bit_size: 1
+  variants:
+  - name: HFCLK
+    description: CANCLK source is HFCLK.
+    value: 0
+  - name: SYSPLLOUT
+    description: CANCLK source is SYSPLLOUT0 or SYSPLLOUT2x.
+    value: 1
+enum/CURHSCLKSEL:
+  bit_size: 1
+  variants:
+  - name: SYSPLL
+    description: HSCLK is currently sourced from the SYSPLL.
+    value: 0
+  - name: HFCLK
+    description: HSCLK is currently sourced from the HFCLK.
+    value: 1
+enum/DSLEEP:
+  bit_size: 2
+  variants:
+  - name: STOP
+    description: STOP mode is entered.
+    value: 0
+  - name: STANDBY
+    description: STANDBY mode is entered.
+    value: 1
+  - name: SHUTDOWN
+    description: SHUTDOWN mode is entered.
+    value: 2
+enum/EXCLKDIVVAL:
+  bit_size: 3
+  variants:
+  - name: DIV2
+    description: CLK_OUT source is divided by 2.
+    value: 0
+  - name: DIV4
+    description: CLK_OUT source is divided by 4.
+    value: 1
+  - name: DIV6
+    description: CLK_OUT source is divided by 6.
+    value: 2
+  - name: DIV8
+    description: CLK_OUT source is divided by 8.
+    value: 3
+  - name: DIV10
+    description: CLK_OUT source is divided by 10.
+    value: 4
+  - name: DIV12
+    description: CLK_OUT source is divided by 12.
+    value: 5
+  - name: DIV14
+    description: CLK_OUT source is divided by 14.
+    value: 6
+  - name: DIV16
+    description: CLK_OUT source is divided by 16.
+    value: 7
+enum/EXCLKSRC:
+  bit_size: 3
+  variants:
+  - name: SYSOSC
+    description: CLK_OUT is SYSOSC.
+    value: 0
+  - name: ULPCLK
+    description: CLK_OUT is ULPCLK (EXCLKDIVEN must be enabled).
+    value: 1
+  - name: LFCLK
+    description: CLK_OUT is LFCLK.
+    value: 2
+  - name: HFCLK
+    description: CLK_OUT is HFCLK.
+    value: 4
+  - name: SYSPLLOUT1
+    description: CLK_OUT is SYSPLLCLK1 (SYSPLLCLK1 must be <=48MHz).
+    value: 5
+enum/EXTDIVCAN:
+  bit_size: 3
+  variants:
+  - name: DIV2
+    description: CLK_OUT source is divided by 2.
+    value: 0
+  - name: DIV4
+    description: CLK_OUT source is divided by 4.
+    value: 1
+  - name: DIV6
+    description: CLK_OUT source is divided by 6.
+    value: 2
+  - name: DIV8
+    description: CLK_OUT source is divided by 8.
+    value: 3
+  - name: DIV10
+    description: CLK_OUT source is divided by 10.
+    value: 4
+  - name: DIV12
+    description: CLK_OUT source is divided by 12.
+    value: 5
+  - name: DIV14
+    description: CLK_OUT source is divided by 14.
+    value: 6
+  - name: DIV16
+    description: CLK_OUT source is divided by 16.
+    value: 7
+enum/EXTDIVMCLK:
+  bit_size: 3
+  variants:
+  - name: DIV2
+    description: CLK_OUT source is divided by 2.
+    value: 0
+  - name: DIV4
+    description: CLK_OUT source is divided by 4.
+    value: 1
+  - name: DIV6
+    description: CLK_OUT source is divided by 6.
+    value: 2
+  - name: DIV8
+    description: CLK_OUT source is divided by 8.
+    value: 3
+  - name: DIV10
+    description: CLK_OUT source is divided by 10.
+    value: 4
+  - name: DIV12
+    description: CLK_OUT source is divided by 12.
+    value: 5
+  - name: DIV14
+    description: CLK_OUT source is divided by 14.
+    value: 6
+  - name: DIV16
+    description: CLK_OUT source is divided by 16.
+    value: 7
+enum/FCCLVLTRIG:
+  bit_size: 1
+  variants:
+  - name: RISE2RISE
+    description: Rising edge to rising edge triggered.
+    value: 0
+  - name: LEVEL
+    description: Level triggered.
+    value: 1
+enum/FCCSELCLK:
+  bit_size: 4
+  variants:
+  - name: MCLKBY4
+    description: FCC clock is MCLK/4.
+    value: 0
+  - name: SYSOSC
+    description: FCC clock is SYSOSC.
+    value: 1
+  - name: HFCLK
+    description: FCC clock is HFCLK.
+    value: 2
+  - name: EXTCLK
+    description: FCC clock is the CLK_OUT selection.
+    value: 3
+  - name: SYSPLLCLK0
+    description: FCC clock is SYSPLLCLK0.
+    value: 4
+  - name: SYSPLLCLK1
+    description: FCC clock is SYSPLLCLK1.
+    value: 5
+  - name: SYSPLLCLK2X
+    description: FCC clock is SYSPLLCLK2X.
+    value: 6
+  - name: FCCIN
+    description: FCC clock is the FCCIN external input.
+    value: 7
+enum/FCCTRIGSRC:
+  bit_size: 1
+  variants:
+  - name: EXTPIN
+    description: FCC trigger is the external pin.
+    value: 0
+  - name: LFCLK
+    description: FCC trigger is the LFCLK.
+    value: 1
+enum/FREQ:
+  bit_size: 2
+  variants:
+  - name: SYSOSCBASE
+    description: Base frequency (32MHz).
+    value: 0
+  - name: SYSOSC4M
+    description: Low frequency (4MHz).
+    value: 1
+enum/HFXTRSEL:
+  bit_size: 2
+  variants:
+  - name: RANGE4TO8
+    description: 4MHz <= HFXT frequency <= 8MHz.
+    value: 0
+  - name: RANGE8TO16
+    description: 8MHz < HFXT frequency <= 16MHz.
+    value: 1
+  - name: RANGE16TO32
+    description: 16MHz < HFXT frequency <= 32MHz.
+    value: 2
+  - name: RANGE32TO48
+    description: 32MHz < HFXT frequency <= 48MHz.
+    value: 3
+enum/HFXTTIME:
+  bit_size: 8
+  variants:
+  - name: MINSTARTTIME
+    description: Minimum startup time (approximatly zero).
+    value: 0
+  - name: MAXSTARTTIME
+    description: Maximum startup time (approximatly 16.32ms).
+    value: 255
+enum/HSCLKMUX:
+  bit_size: 1
+  variants:
+  - name: SYSOSC
+    description: MCLK is not sourced from HSCLK.
+    value: 0
+  - name: HSCLK
+    description: MCLK is sourced from HSCLK.
+    value: 1
+enum/HSCLKSEL:
+  bit_size: 1
+  variants:
+  - name: SYSPLL
+    description: HSCLK is sourced from the SYSPLL.
+    value: 0
+  - name: HFCLKCLK
+    description: HSCLK is sourced from the HFCLK.
+    value: 1
+enum/I2SPLLCLKDIVCFG:
+  bit_size: 2
+  variants:
+  - name: DIV4
+    description: CLK_OUT source is divided by 4.
+    value: 0
+  - name: DIV8
+    description: CLK_OUT source is divided by 8.
+    value: 1
+  - name: DIV12
+    description: CLK_OUT source is divided by 12.
+    value: 2
+  - name: DIV16
+    description: CLK_OUT source is divided by 16.
+    value: 3
+enum/ID:
+  bit_size: 5
+  variants:
+  - name: NORST
+    description: No reset since last read.
+    value: 0
+  - name: PORHWFAIL
+    description: POR- violation, SHUTDNSTOREx or PMU trim parity fault.
+    value: 1
+  - name: POREXNRST
+    description: NRST triggered POR (>1s hold).
+    value: 2
+  - name: PORSW
+    description: Software triggered POR.
+    value: 3
+  - name: BORSUPPLY
+    description: BOR0- violation.
+    value: 4
+  - name: BORWAKESHUTDN
+    description: SHUTDOWN mode exit.
+    value: 5
+  - name: BOOTNONPMUPARITY
+    description: Non-PMU trim parity fault.
+    value: 8
+  - name: BOOTCLKFAIL
+    description: Fatal clock failure.
+    value: 9
+  - name: BOOTEXNRST
+    description: NRST triggered BOOTRST (<1s hold).
+    value: 12
+  - name: BOOTSW
+    description: Software triggered BOOTRST.
+    value: 13
+  - name: BOOTWWDT0
+    description: WWDT0 violation.
+    value: 14
+  - name: SYSBSLEXIT
+    description: BSL exit.
+    value: 16
+  - name: SYSBSLENTRY
+    description: BSL entry.
+    value: 17
+  - name: SYSFLASHECC
+    description: Flash uncorrectable ECC error.
+    value: 20
+  - name: SYSCPULOCK
+    description: CPULOCK violation.
+    value: 21
+  - name: SYSDBG
+    description: Debug triggered SYSRST.
+    value: 26
+  - name: SYSSW
+    description: Software triggered SYSRST.
+    value: 27
+  - name: CPUDBG
+    description: Debug triggered CPURST.
+    value: 28
+  - name: CPUSW
+    description: Software triggered CPURST.
+    value: 29
+enum/IIDX_STAT:
+  bit_size: 4
+  variants:
+  - name: NO_INTR
+    description: No interrupt pending.
+    value: 0
+  - name: LFOSCGOOD
+    description: LFOSCGOOD interrupt pending.
+    value: 1
+  - name: ANACLKERR
+    value: 2
+  - name: FLASHSEC
+    value: 3
+  - name: SRAMSEC
+    value: 4
+  - name: LFXTGOOD
+    value: 5
+  - name: HFCLKGOOD
+    value: 6
+  - name: SYSPLLGOOD
+    value: 7
+  - name: HSCLKGOOD
+    value: 8
+enum/LFCLKMUX:
+  bit_size: 2
+  variants:
+  - name: LFOSC
+    description: LFCLK is sourced from the internal LFOSC.
+    value: 0
+  - name: LFXT
+    description: LFCLK is sourced from the LFXT (crystal).
+    value: 1
+  - name: EXLF
+    description: LFCLK is sourced from LFCLK_IN (external digital clock input).
+    value: 2
+enum/MCLKDIVCFG:
+  bit_size: 3
+  variants:
+  - name: RATIO_1_1_1
+    description: MCLK=No Divide MCLK2=No Divide MCLK4=No Divide.
+    value: 0
+  - name: RATIO_1_1_2
+    description: MCLK=No Divide MCLK2=No Divide MCLK4=Divide MCLK by 2.
+    value: 1
+  - name: RATIO_1_1_4
+    description: MCLK=No Divide MCLK2=No Divide MCLK4=Divide MCLK by 4.
+    value: 3
+  - name: RATIO_1_2_2
+    description: MCLK=No Divide MCLK2=Divide MCLK by 2 MCLK4=Divide MCLK by 2.
+    value: 5
+  - name: RATIO_1_2_4
+    description: MCLK=No Divide MCLK2=Divide MCLK by 2 MCLK4=Divide MCLK by 4.
+    value: 7
+enum/NMIIIDX_STAT:
+  bit_size: 4
+  variants:
+  - name: NO_INTR
+    description: No NMI pending.
+    value: 0
+  - name: BORLVL
+    description: BOR Threshold NMI pending.
+    value: 1
+  - name: WWDT0
+    value: 2
+  - name: SECURITY
+    value: 3
+  - name: LFCLKFAIL
+    value: 4
+  - name: FLASHDED
+    value: 5
+  - name: SRAMDED
+    value: 6
+  - name: VBATDN
+    value: 7
+  - name: VBATUP
+    value: 8
+enum/PDIV:
+  bit_size: 2
+  variants:
+  - name: REFDIV1
+    description: SYSPLLREF is not divided.
+    value: 0
+  - name: REFDIV2
+    description: SYSPLLREF is divided by 2.
+    value: 1
+  - name: REFDIV4
+    description: SYSPLLREF is divided by 4.
+    value: 2
+  - name: REFDIV8
+    description: SYSPLLREF is divided by 8.
+    value: 3
+enum/QDIV:
+  bit_size: 7
+  variants:
+  - name: INVALID
+    description: Divide-by-one is not a valid QDIV option.
+    value: 0
+  - name: QDIVMIN
+    description: Feedback path is divided by 2.
+    value: 1
+  - name: QDIVMAX
+    description: Feedback path is divided by 127 (0x7E).
+    value: 126
+enum/RDIVCLK0:
+  bit_size: 4
+  variants:
+  - name: CLK0DIV2
+    description: SYSPLLCLK0 is divided by 2.
+    value: 0
+  - name: CLK0DIV4
+    description: SYSPLLCLK0 is divided by 4.
+    value: 1
+  - name: CLK0DIV6
+    description: SYSPLLCLK0 is divided by 6.
+    value: 2
+  - name: CLK0DIV8
+    description: SYSPLLCLK0 is divided by 8.
+    value: 3
+  - name: CLK0DIV10
+    description: SYSPLLCLK0 is divided by 10.
+    value: 4
+  - name: CLK0DIV12
+    description: SYSPLLCLK0 is divided by 12.
+    value: 5
+  - name: CLK0DIV14
+    description: SYSPLLCLK0 is divided by 14.
+    value: 6
+  - name: CLK0DIV16
+    description: SYSPLLCLK0 is divided by 16.
+    value: 7
+  - name: CLK0DIV18
+    description: SYSPLLCLK0 is divided by 18.
+    value: 8
+  - name: CLK0DIV20
+    description: SYSPLLCLK0 is divided by 20.
+    value: 9
+  - name: CLK0DIV22
+    description: SYSPLLCLK0 is divided by 22.
+    value: 10
+  - name: CLK0DIV24
+    description: SYSPLLCLK0 is divided by 24.
+    value: 11
+  - name: CLK0DIV26
+    description: SYSPLLCLK0 is divided by 26.
+    value: 12
+  - name: CLK0DIV28
+    description: SYSPLLCLK0 is divided by 28.
+    value: 13
+  - name: CLK0DIV30
+    description: SYSPLLCLK0 is divided by 30.
+    value: 14
+  - name: CLK0DIV32
+    description: SYSPLLCLK0 is divided by 32.
+    value: 15
+enum/RDIVCLK1:
+  bit_size: 4
+  variants:
+  - name: CLK1DIV2
+    description: SYSPLLCLK1 is divided by 2.
+    value: 0
+  - name: CLK1DIV4
+    description: SYSPLLCLK1 is divided by 4.
+    value: 1
+  - name: CLK1DIV6
+    description: SYSPLLCLK1 is divided by 6.
+    value: 2
+  - name: CLK1DIV8
+    description: SYSPLLCLK1 is divided by 8.
+    value: 3
+  - name: CLK1DIV10
+    description: SYSPLLCLK1 is divided by 10.
+    value: 4
+  - name: CLK1DIV12
+    description: SYSPLLCLK1 is divided by 12.
+    value: 5
+  - name: CLK1DIV14
+    description: SYSPLLCLK1 is divided by 14.
+    value: 6
+  - name: CLK1DIV16
+    description: SYSPLLCLK1 is divided by 16.
+    value: 7
+  - name: CLK1DIV18
+    description: SYSPLLCLK1 is divided by 18.
+    value: 8
+  - name: CLK1DIV20
+    description: SYSPLLCLK1 is divided by 20.
+    value: 9
+  - name: CLK1DIV22
+    description: SYSPLLCLK1 is divided by 22.
+    value: 10
+  - name: CLK1DIV24
+    description: SYSPLLCLK1 is divided by 24.
+    value: 11
+  - name: CLK1DIV26
+    description: SYSPLLCLK1 is divided by 26.
+    value: 12
+  - name: CLK1DIV28
+    description: SYSPLLCLK1 is divided by 28.
+    value: 13
+  - name: CLK1DIV30
+    description: SYSPLLCLK1 is divided by 30.
+    value: 14
+  - name: CLK1DIV32
+    description: SYSPLLCLK1 is divided by 32.
+    value: 15
+enum/RDIVCLK2X:
+  bit_size: 4
+  variants:
+  - name: CLK2XDIV1
+    description: SYSPLLCLK1 is divided by 1.
+    value: 0
+  - name: CLK2XDIV2
+    description: SYSPLLCLK1 is divided by 2.
+    value: 1
+  - name: CLK2XDIV3
+    description: SYSPLLCLK1 is divided by 3.
+    value: 2
+  - name: CLK2XDIV4
+    description: SYSPLLCLK1 is divided by 4.
+    value: 3
+  - name: CLK2XDIV5
+    description: SYSPLLCLK1 is divided by 5.
+    value: 4
+  - name: CLK2XDIV6
+    description: SYSPLLCLK1 is divided by 6.
+    value: 5
+  - name: CLK2XDIV7
+    description: SYSPLLCLK1 is divided by 7.
+    value: 6
+  - name: CLK2XDIV8
+    description: SYSPLLCLK1 is divided by 8.
+    value: 7
+  - name: CLK2XDIV9
+    description: SYSPLLCLK1 is divided by 9.
+    value: 8
+  - name: CLK2XDIV10
+    description: SYSPLLCLK1 is divided by 10.
+    value: 9
+  - name: CLK2XDIV11
+    description: SYSPLLCLK1 is divided by 11.
+    value: 10
+  - name: CLK2XDIV12
+    description: SYSPLLCLK1 is divided by 12.
+    value: 11
+  - name: CLK2XDIV13
+    description: SYSPLLCLK1 is divided by 13.
+    value: 12
+  - name: CLK2XDIV14
+    description: SYSPLLCLK1 is divided by 14.
+    value: 13
+  - name: CLK2XDIV15
+    description: SYSPLLCLK1 is divided by 15.
+    value: 14
+  - name: CLK2XDIV16
+    description: SYSPLLCLK1 is divided by 16.
+    value: 15
+enum/RESETLEVEL_LEVEL:
+  bit_size: 3
+  variants:
+  - name: CPU
+    description: Issue a SYSRST (CPU plus peripherals only).
+    value: 0
+  - name: BOOT
+    description: Issue a BOOTRST (CPU, peripherals, and boot configuration routine).
+    value: 1
+  - name: BOOTLOADERENTRY
+    description: Issue a SYSRST and enter the boot strap loader (BSL).
+    value: 2
+  - name: POR
+    description: Issue a power-on reset (POR).
+    value: 3
+  - name: BOOTLOADEREXIT
+    description: Issue a SYSRST and exit the boot strap loader (BSL).
+    value: 4
+enum/SYSOSCFREQ:
+  bit_size: 2
+  variants:
+  - name: SYSOSC32M
+    description: SYSOSC is at base frequency (32MHz).
+    value: 0
+  - name: SYSOSC4M
+    description: SYSOSC is at low frequency (4MHz).
+    value: 1
+enum/SYSPLLREF:
+  bit_size: 1
+  variants:
+  - name: SYSOSC
+    description: SYSPLL reference is SYSOSC.
+    value: 0
+  - name: HFCLK
+    description: SYSPLL reference is HFCLK.
+    value: 1
+enum/XT1DRIVE:
+  bit_size: 2
+  variants:
+  - name: LOWESTDRV
+    description: Lowest drive and current.
+    value: 0
+  - name: LOWERDRV
+    description: Lower drive and current.
+    value: 1
+  - name: HIGHERDRV
+    description: Higher drive and current.
+    value: 2
+  - name: HIGHESTDRV
+    description: Highest drive and current.
+    value: 3
