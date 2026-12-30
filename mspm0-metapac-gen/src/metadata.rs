@@ -58,11 +58,13 @@ pub fn dma_channels(chip: &Chip) -> TokenStream {
     let mut dma_channels = Vec::new();
 
     for (&num, channel) in chip.dma_channels.iter() {
-        let number = Literal::u32_unsuffixed(num);
+        let dma = Literal::u8_unsuffixed(channel.dma.unwrap_or(0));
+        let number = Literal::u32_unsuffixed(channel.channel.map(u32::from).unwrap_or(num));
         let full = channel.full;
 
         dma_channels.push(quote! {
             DmaChannel {
+                dma: #dma,
                 number: #number,
                 full: #full,
             }

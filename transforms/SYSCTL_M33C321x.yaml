@@ -1,0 +1,266 @@
+# Transform for MSPM33 SYSCTL (extracted from SYSCTL)
+transforms:
+  - !DeleteFieldsets
+    from: .*
+    useless: true
+  - !DeleteUselessEnums
+  - !DeleteEnumsWithVariants
+    variants:
+      0: CLR
+      1: SET
+  - !DeleteEnumsWithVariants
+    variants:
+      0: CLEARED
+      1: SET
+  - !DeleteEnumsWithVariants
+    variants:
+      0: STOP
+      1: RUN
+  - !DeleteEnumsWithVariants
+    variants:
+      0: NOP
+      1: ASSERT
+  - !DeleteEnumsWithVariants
+    variants:
+      0: NORES
+      1: RESET
+  - !DeleteEnumsWithVariants
+    variants:
+      0: NOP
+      1: CLR
+  - !RenameRegisters
+    block: .*
+    from: SYSCTL_(.+)
+    to: $1
+  - !RenameFields
+    fieldset: .*
+    from: SYSCTL_(.+)
+    to: $1
+  - !Rename
+    type: All
+    from: SYSCTL_(.+)
+    to: $1
+  - !Add
+    ir:
+      enum/FLBANKSWPPOLICY_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 202
+  - !AddFields
+    fieldset: FLBANKSWPPOLICY
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: FLBANKSWPPOLICY_KEY
+  - !Add
+    ir:
+      enum/FLBANKSWP_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 88
+  - !AddFields
+    fieldset: FLBANKSWP
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: FLBANKSWP_KEY
+  - !Add
+    ir:
+      enum/FWENABLE_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 118
+  - !AddFields
+    fieldset: FWENABLE
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: FWENABLE_KEY
+  - !Add
+    ir:
+      enum/INITDONE_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 157
+  - !AddFields
+    fieldset: INITDONE
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: INITDONE_KEY
+  - !Add
+    ir:
+      enum/SYSTEMCFG_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 27
+  - !AddFields
+    fieldset: SYSTEMCFG
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: SYSTEMCFG_KEY
+  - !Add
+    ir:
+      enum/SRAMCFG_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 181
+  - !AddFields
+    fieldset: SRAMCFG
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: SRAMCFG_KEY
+  - !Add
+    ir:
+      enum/RESETCMD_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 228
+  - !AddFields
+    fieldset: RESETCMD
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: RESETCMD_KEY
+  - !Add
+    ir:
+      enum/BORCLRCMD_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 199
+  - !AddFields
+    fieldset: BORCLRCMD
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: BORCLRCMD_KEY
+  - !Add
+    ir:
+      enum/SYSOSCFCLCTL_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 42
+  - !AddFields
+    fieldset: SYSOSCFCLCTL
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: SYSOSCFCLCTL_KEY
+  - !Add
+    ir:
+      enum/LFXTCTL_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 145
+  - !AddFields
+    fieldset: LFXTCTL
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: LFXTCTL_KEY
+  - !Add
+    ir:
+      enum/EXLFCTL_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 54
+  - !AddFields
+    fieldset: EXLFCTL
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: EXLFCTL_KEY
+  - !Add
+    ir:
+      enum/SHDNIOREL_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 145
+  - !AddFields
+    fieldset: SHDNIOREL
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: SHDNIOREL_KEY
+  - !Add
+    ir:
+      enum/EXRSTPIN_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 30
+  - !AddFields
+    fieldset: EXRSTPIN
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: EXRSTPIN_KEY
+  - !Add
+    ir:
+      enum/SYSSTATUSCLR_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 206
+  - !AddFields
+    fieldset: SYSSTATUSCLR
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: SYSSTATUSCLR_KEY
+  - !Add
+    ir:
+      enum/SWDCFG_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 98
+  - !AddFields
+    fieldset: SWDCFG
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: SWDCFG_KEY
+  - !Add
+    ir:
+      enum/FCCCMD_KEY:
+        bit_size: 8
+        variants:
+        - name: UNLOCK_W
+          value: 14
+  - !AddFields
+    fieldset: FCCCMD
+    fields:
+    - name: KEY
+      bit_offset: 24
+      bit_size: 8
+      enum: FCCCMD_KEY
