@@ -126,10 +126,14 @@ fn rt_vectors(chip: &Chip) -> TokenStream {
         };
     }
 
-    let fns = chip.interrupts.values().map(|interrupt| {
-        let name = Ident::new(&interrupt.name, Span::call_site());
-        quote! { fn #name (); }
-    });
+    let fns = chip
+        .interrupts
+        .values()
+        .filter(|interrupt| interrupt.num >= 0)
+        .map(|interrupt| {
+            let name = Ident::new(&interrupt.name, Span::call_site());
+            quote! { fn #name (); }
+        });
 
     // let _group_interrupt_handlers = chip
     //     .interrupts
@@ -142,7 +146,7 @@ fn rt_vectors(chip: &Chip) -> TokenStream {
     quote! {
         #[cfg(feature = "rt")]
         mod _vectors {
-            extern "C" {
+            unsafe extern "C" {
                 #(#fns)*
             }
 
@@ -152,8 +156,8 @@ fn rt_vectors(chip: &Chip) -> TokenStream {
                 _reserved : u32,
             }
 
-            #[link_section = ".vector_table.interrupts"]
-            #[no_mangle]
+            #[unsafe(link_section = ".vector_table.interrupts")]
+            #[unsafe(no_mangle)]
             pub static __INTERRUPTS: [Vector; #vector_count_lit] = [
                 #(#entries),*
             ];
