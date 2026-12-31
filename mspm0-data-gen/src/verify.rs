@@ -92,7 +92,7 @@ fn register_blocks_exist(chip: &Chip, name: &str) -> anyhow::Result<()> {
 
 /// Verify all core peripherals are present.
 fn core_peripherals(chip: &Chip, name: &str) -> anyhow::Result<()> {
-    if !chip.peripherals.contains_key("CPUSS") {
+    if !chip.family.starts_with("mspm33") && !chip.peripherals.contains_key("CPUSS") {
         bail!("{name}: does not have CPUSS");
     }
 
@@ -100,7 +100,7 @@ fn core_peripherals(chip: &Chip, name: &str) -> anyhow::Result<()> {
         bail!("{name}: does not have DEBUGSS");
     }
 
-    if !chip.peripherals.contains_key("DMA") {
+    if !chip.peripherals.contains_key("DMA") && !chip.peripherals.contains_key("DMA0") {
         bail!("{name}: does not have DMA");
     }
 
@@ -196,6 +196,10 @@ fn verify_aesadv_power_domain(chip: &Chip, name: &str) -> anyhow::Result<()> {
 ///
 /// For all MSPM0 parts CPUSS is in PD1.
 fn verify_cpuss_power_domain(chip: &Chip, name: &str) -> anyhow::Result<()> {
+    if chip.family.starts_with("mspm33") {
+        return Ok(());
+    }
+
     let peripheral = chip.peripherals.get("CPUSS").context("CPUSS not present")?;
 
     if peripheral.power_domain != PowerDomain::Pd1 {

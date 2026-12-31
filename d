@@ -5,13 +5,13 @@ cd $(dirname $0)
 CMD=$1
 
 # Revision of the data sources 
-REV=99668fa76f2b3bb81996c24512e494d2c3a8b344
+REV=8e09bbf232a42fe8cd824cdd31c7b53aeb61b70d
 shift
 
 case "$CMD" in
     download-all)
         rm -rf ./sources/
-        git clone https://github.com/ti-mcu-rs/ti-mcu-data-sources ./sources/ --recursive --shallow-submodules
+        git clone https://github.com/kaidokert/ti-mcu-data-sources ./sources/ --recursive --shallow-submodules
         cd ./sources/
         git checkout $REV
     ;;

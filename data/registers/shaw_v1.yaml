@@ -1,0 +1,420 @@
+block/GPRCM:
+  items:
+  - name: PWREN
+    description: Power enable.
+    byte_offset: 0
+    fieldset: PWREN
+  - name: RSTCTL
+    description: Reset Control.
+    byte_offset: 4
+    access: Write
+    fieldset: RSTCTL
+  - name: STAT
+    description: Status Register.
+    byte_offset: 20
+    access: Read
+    fieldset: STAT
+block/SHAW:
+  description: PERIPHERALREGION.
+  items:
+  - name: GPRCM
+    array:
+      len: 1
+      stride: 24
+    byte_offset: 2048
+    block: GPRCM
+  - name: SHAW_PUB0_IIDX
+    description: PUB0 IIDX register.
+    byte_offset: 4128
+    fieldset: SHAW_PUB0_IIDX
+  - name: SHAW_PUB0_IMASK
+    description: PUB0 IMASK register.
+    byte_offset: 4136
+    fieldset: SHAW_PUB0_IMASK
+  - name: SHAW_PUB0_RIS
+    description: PUB0 RIS register.
+    byte_offset: 4144
+    fieldset: SHAW_PUB0_RIS
+  - name: SHAW_PUB0_MIS
+    description: PUB0 MIS register.
+    byte_offset: 4152
+    fieldset: SHAW_PUB0_MIS
+  - name: SHAW_PUB0_ISET
+    description: PUB0 ISET register.
+    byte_offset: 4160
+    fieldset: SHAW_PUB0_ISET
+  - name: SHAW_PUB0_ICLR
+    description: PUB0 ICLR register.
+    byte_offset: 4168
+    fieldset: SHAW_PUB0_ICLR
+  - name: SHAW_PUB1_IIDX
+    description: PUB1 IIDX register.
+    byte_offset: 4176
+    fieldset: SHAW_PUB1_IIDX
+  - name: SHAW_PUB1_IMASK
+    description: PUB1 IIDX register.
+    byte_offset: 4184
+    fieldset: SHAW_PUB1_IMASK
+  - name: SHAW_PUB1_RIS
+    description: PUB1 RIS register.
+    byte_offset: 4192
+    fieldset: SHAW_PUB1_RIS
+  - name: SHAW_PUB1_MIS
+    description: PUB1 MIS register.
+    byte_offset: 4200
+    fieldset: SHAW_PUB1_MIS
+  - name: SHAW_PUB1_ISET
+    description: PUB1 ISET register.
+    byte_offset: 4208
+    fieldset: SHAW_PUB1_ISET
+  - name: SHAW_PUB1_ICLR
+    description: PUB1 ICLR register.
+    byte_offset: 4216
+    fieldset: SHAW_PUB1_ICLR
+  - name: SHAW_DMA_START_TRIGGER
+    description: DMA Start Trigger Register.
+    byte_offset: 4224
+    fieldset: SHAW_DMA_START_TRIGGER
+  - name: SHAW_DATA_FIXED
+    description: Fixed Address Wrie Register.
+    byte_offset: 4352
+  - name: EIP59_DATA_IN0
+    description: SHA Data IN 0 register.
+    byte_offset: 4608
+  - name: EIP59_DATA_IN1
+    description: SHA Data IN 1 register.
+    byte_offset: 4612
+  - name: EIP59_DATA_IN2
+    description: SHA Data IN 2 register.
+    byte_offset: 4616
+  - name: EIP59_DATA_IN3
+    description: SHA Data IN 3 register.
+    byte_offset: 4620
+  - name: EIP59_DATA_IN4
+    description: SHA Data IN 4 register.
+    byte_offset: 4624
+  - name: EIP59_DATA_IN5
+    description: SHA Data IN 5 register.
+    byte_offset: 4628
+  - name: EIP59_DATA_IN6
+    description: SHA Data IN 6 register.
+    byte_offset: 4632
+  - name: EIP59_DATA_IN7
+    description: SHA Data IN 7 register.
+    byte_offset: 4636
+  - name: EIP59_DATA_IN8
+    description: SHA Data IN 8 register.
+    byte_offset: 4640
+  - name: EIP59_DATA_IN9
+    description: SHA Data IN 9 register.
+    byte_offset: 4644
+  - name: EIP59_DATA_IN10
+    description: SHA Data IN 10 register.
+    byte_offset: 4648
+  - name: EIP59_DATA_IN11
+    description: SHA Data IN 11 register.
+    byte_offset: 4652
+  - name: EIP59_DATA_IN12
+    description: SHA Data IN 12 register.
+    byte_offset: 4656
+  - name: EIP59_DATA_IN13
+    description: SHA Data IN 13 register.
+    byte_offset: 4660
+  - name: EIP59_DATA_IN14
+    description: SHA Data IN 14 register.
+    byte_offset: 4664
+  - name: EIP59_DATA_IN15
+    description: SHA Data IN 15 register.
+    byte_offset: 4668
+  - name: EIP59_IOBUF_CTRL_STAT
+    description: SHA Status Register.
+    byte_offset: 4672
+    fieldset: EIP59_IOBUF_CTRL_STAT
+  - name: EIP59_MODE_IN
+    description: SHA Mode Register.
+    byte_offset: 4676
+    fieldset: EIP59_MODE_IN
+  - name: EIP59_LENGTH_IN_L
+    description: Data Length Register LSB.
+    byte_offset: 4680
+  - name: EIP59_LENGTH_IN_H
+    description: Data Length Register MSB.
+    byte_offset: 4684
+  - name: EIP59_IDIGEST_A
+    description: SHA IDIGEST Register.
+    byte_offset: 4688
+  - name: EIP59_IDIGEST_B
+    description: SHA IDIGEST Register.
+    byte_offset: 4692
+  - name: EIP59_IDIGEST_C
+    description: SHA IDIGEST Register.
+    byte_offset: 4696
+  - name: EIP59_IDIGEST_D
+    description: SHA IDIGEST Register.
+    byte_offset: 4700
+  - name: EIP59_IDIGEST_E
+    description: SHA IDIGEST Register.
+    byte_offset: 4704
+  - name: EIP59_IDIGEST_F
+    description: SHA IDIGEST Register.
+    byte_offset: 4708
+  - name: EIP59_IDIGEST_G
+    description: SHA IDIGEST Register.
+    byte_offset: 4712
+  - name: EIP59_IDIGEST_H
+    description: SHA IDIGEST Register.
+    byte_offset: 4716
+  - name: EIP59_ODIGEST_A
+    description: SHA ODIGEST Register.
+    byte_offset: 4720
+  - name: EIP59_ODIGEST_B
+    description: SHA ODIGEST Register.
+    byte_offset: 4724
+  - name: EIP59_ODIGEST_C
+    description: SHA ODIGEST Register.
+    byte_offset: 4728
+  - name: EIP59_ODIGEST_D
+    description: SHA ODIGEST Register.
+    byte_offset: 4732
+  - name: EIP59_ODIGEST_E
+    description: SHA ODIGEST Register.
+    byte_offset: 4736
+  - name: EIP59_ODIGEST_F
+    description: SHA ODIGEST Register.
+    byte_offset: 4740
+  - name: EIP59_ODIGEST_G
+    description: SHA ODIGEST Register.
+    byte_offset: 4744
+  - name: EIP59_ODIGEST_H
+    description: SHA ODIGEST Register.
+    byte_offset: 4748
+  - name: EIP59_DIGEST_A
+    description: SHA DIGEST OUT Result Register.
+    byte_offset: 4752
+  - name: EIP59_DIGEST_B
+    description: SHA DIGEST OUT Result Register.
+    byte_offset: 4756
+  - name: EIP59_DIGEST_C
+    description: SHA DIGEST OUT Result Register.
+    byte_offset: 4760
+  - name: EIP59_DIGEST_D
+    description: SHA DIGEST OUT Result Register.
+    byte_offset: 4764
+  - name: EIP59_DIGEST_E
+    description: SHA DIGEST OUT Result Register.
+    byte_offset: 4768
+  - name: EIP59_DIGEST_F
+    description: SHA DIGEST OUT Result Register.
+    byte_offset: 4772
+  - name: EIP59_DIGEST_G
+    description: SHA DIGEST OUT Result Register.
+    byte_offset: 4776
+  - name: EIP59_DIGEST_H
+    description: SHA DIGEST OUT Result Register.
+    byte_offset: 4780
+  - name: EIP59_CONFIG
+    description: SHA Configuration Register.
+    byte_offset: 4856
+  - name: EIP59_VERSION
+    description: SHA Version Register.
+    byte_offset: 4860
+fieldset/EIP59_IOBUF_CTRL_STAT:
+  description: SHA Status Register.
+  fields:
+  - name: OUTBUF_FULL
+    description: Indicates output is available, needs to be written 1 to clear this bit before starting new hash.
+    bit_offset: 0
+    bit_size: 1
+  - name: DATA_IN_AV
+    description: 'Indicates that the EIP59_DATA_IN_x registers contain a new input data block for processing. #br#The Host must write a 1b to this bit to start an operation on the data in EIP59_DATA_IN_x as soon as the EIP-59 engine is ready to process new input data. #br#Alternatively, when DMA is selected, asserting input signal dma_in_clear to 1b must be used instead to start processing new input data. As an exception, the data_in_av bit must only be used to start processing a zero length message. #br#Writing a ''0'' to the data_in_av bit has no effect. #br#This bit is automatically cleared (i.e. reads 0b) when the Wide bus EIP-59 engine has copied the EIP59_DATA_IN_x contents. This bit reads as 1b between the time it was set by the Host and the Wide bus EIP-59 engine has started processing the new input block.'
+    bit_offset: 1
+    bit_size: 1
+  - name: LENGTH_IN_AV
+    description: Write 1 to indicate length is available.
+    bit_offset: 2
+    bit_size: 1
+  - name: MODE_IN_AV
+    description: Write 1 to indicate mode is available.
+    bit_offset: 3
+    bit_size: 1
+  - name: IDIGEST_IN_AV
+    description: Write 1 to indicate idigest is available.
+    bit_offset: 4
+    bit_size: 1
+  - name: ODIGEST_IN_AV
+    description: Write 1 to indicate odigest is available.
+    bit_offset: 5
+    bit_size: 1
+  - name: PAD_MESSAGE
+    description: Write 1 to pad the message.
+    bit_offset: 6
+    bit_size: 1
+  - name: GET_DIGEST
+    description: Write 1 to get the digest on the digest out registers.
+    bit_offset: 7
+    bit_size: 1
+  - name: IDIGEST_OUT_AV
+    description: Status to indicate idigest out is available.
+    bit_offset: 12
+    bit_size: 1
+  - name: ODIGEST_OUT_AV
+    description: Status to indicate odigest out is available.
+    bit_offset: 13
+    bit_size: 1
+fieldset/EIP59_MODE_IN:
+  description: SHA Mode Register.
+  fields:
+  - name: HASH_HMAC
+    description: Write 1 to indicate if it is hmac operation.
+    bit_offset: 0
+    bit_size: 1
+  - name: MAC_KEY
+    description: Write 1 to indicate mac key computation.
+    bit_offset: 1
+    bit_size: 1
+  - name: NEW_HASH
+    description: Write 1 to indicate new hash computation.
+    bit_offset: 2
+    bit_size: 1
+  - name: SHA_256
+    description: Write 1 to compute hash in sha 256 mode, while reading back this information will be available in 3rd bit instead of 5th bit and 5th bit remains reserved.
+    bit_offset: 5
+    bit_size: 1
+  - name: SHA_224
+    description: Write 1 to compute hash in sha 224 mode, while reading back this information will be available in 4rd bit instead of 6th bit and 6th bit remains reserved.
+    bit_offset: 6
+    bit_size: 1
+fieldset/PWREN:
+  description: Power enable.
+  fields:
+  - name: ENABLE
+    description: Enable the power.
+    bit_offset: 0
+    bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: PWREN_KEY
+fieldset/RSTCTL:
+  description: Reset Control.
+  fields:
+  - name: RESETASSERT
+    description: Assert reset to the peripheral.
+    bit_offset: 0
+    bit_size: 1
+  - name: RESETSTKYCLR
+    description: Clear the RESETSTKY bit in the STAT register.
+    bit_offset: 1
+    bit_size: 1
+  - name: KEY
+    bit_offset: 24
+    bit_size: 8
+    enum: RSTCTL_KEY
+fieldset/SHAW_DMA_START_TRIGGER:
+  description: DMA Start Trigger Register.
+  fields:
+  - name: START_TRIGGER
+    description: Trigger to start DMA.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB0_ICLR:
+  description: PUB0 ICLR register.
+  fields:
+  - name: OUTPUTRDY
+    description: Interrupt clear. Write a 1 to clear corresponding Interrupt.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB0_IIDX:
+  description: PUB0 IIDX register.
+  fields:
+  - name: STAT
+    description: This register provides the highest priority enabled interrupt index. Value 0x00 means no event pending. Interrupt 1 is the highest priority, IIDX next highest, 4, 8, ... IIDX^31 is the least priority. That is, the least bit position that is set to 1 denotes the highest priority pending interrupt. The priority order is fixed. However, users can implement their own prioritization schemes using other registers that expose the full set of interrupts that have occurred. On each read, only one interrupt is indicated. On a read, the current interrupt (highest priority) is automatically cleared by the hardware and the corresponding interrupt flag in [RIS] and [MIS] are cleared as well. After a read from the CPU (not from the debug interface), the register is updated with the next highest priority interrupt, if none are pending, then it should display 0x0.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB0_IMASK:
+  description: PUB0 IMASK register.
+  fields:
+  - name: OUTPUTRDY
+    description: Interrupt Mask. If a bit is set, then corresponding interrupt is un-masked. Un-masking the interrupt causes the raw interrupt to be visible in IIDX, as well as MIS.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB0_ISET:
+  description: PUB0 ISET register.
+  fields:
+  - name: OUTPUTRDY
+    description: Interrupt set. Allows interrupts to be set by software (useful in diagnostics and safety checks). Writing a 1 to a bit in ISET will set the event and therefore the related RIS bit also gets set. If the interrupt is enabled through the mask, then the corresponding MIS bit is also set.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB0_MIS:
+  description: PUB0 MIS register.
+  fields:
+  - name: OUTPUTRDY
+    description: Masked interrupt status. This is an AND of the IMASK and RIS registers.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB0_RIS:
+  description: PUB0 RIS register.
+  fields:
+  - name: OUTPUTRDY
+    description: Raw interrupt status. Reflects all pending interrupts, regardless of masking. The RIS register allows the user to implement a poll scheme. A flag set in this register can be cleared by writing 1 to the ICLR register bit even if the corresponding IMASK bit is not enabled.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB1_ICLR:
+  description: PUB1 ICLR register.
+  fields:
+  - name: DMA_START_TRIGGER
+    description: Interrupt clear. Write a 1 to clear corresponding Interrupt.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB1_IIDX:
+  description: PUB1 IIDX register.
+  fields:
+  - name: STAT
+    description: This register provides the highest priority enabled interrupt index. Value 0x00 means no event pending. Interrupt 1 is the highest priority, IIDX next highest, 4, 8, ... IIDX^31 is the least priority. That is, the least bit position that is set to 1 denotes the highest priority pending interrupt. The priority order is fixed. However, users can implement their own prioritization schemes using other registers that expose the full set of interrupts that have occurred. On each read, only one interrupt is indicated. On a read, the current interrupt (highest priority) is automatically cleared by the hardware and the corresponding interrupt flag in [RIS] and [MIS] are cleared as well. After a read from the CPU (not from the debug interface), the register is updated with the next highest priority interrupt, if none are pending, then it should display 0x0.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB1_IMASK:
+  description: PUB1 IIDX register.
+  fields:
+  - name: DMA_START_TRIGGER
+    description: Interrupt Mask. If a bit is set, then corresponding interrupt is un-masked. Un-masking the interrupt causes the raw interrupt to be visible in IIDX, as well as MIS.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB1_ISET:
+  description: PUB1 ISET register.
+  fields:
+  - name: DMA_START_TRIGGER
+    description: Interrupt set. Allows interrupts to be set by software (useful in diagnostics and safety checks). Writing a 1 to a bit in ISET will set the event and therefore the related RIS bit also gets set. If the interrupt is enabled through the mask, then the corresponding MIS bit is also set.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB1_MIS:
+  description: PUB1 MIS register.
+  fields:
+  - name: DMA_START_TRIGGER
+    description: Masked interrupt status. This is an AND of the IMASK and RIS registers.
+    bit_offset: 0
+    bit_size: 1
+fieldset/SHAW_PUB1_RIS:
+  description: PUB1 RIS register.
+  fields:
+  - name: DMA_START_TRIGGER
+    description: Raw interrupt status. Reflects all pending interrupts, regardless of masking. The RIS register allows the user to implement a poll scheme. A flag set in this register can be cleared by writing 1 to the ICLR register bit even if the corresponding IMASK bit is not enabled.
+    bit_offset: 0
+    bit_size: 1
+fieldset/STAT:
+  description: Status Register.
+  fields:
+  - name: RESETSTKY
+    description: This bit indicates, if the peripheral was reset, since this bit was cleared by RESETSTKYCLR in the RSTCTL register.
+    bit_offset: 16
+    bit_size: 1
+enum/PWREN_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 38
+enum/RSTCTL_KEY:
+  bit_size: 8
+  variants:
+  - name: UNLOCK_W
+    value: 177

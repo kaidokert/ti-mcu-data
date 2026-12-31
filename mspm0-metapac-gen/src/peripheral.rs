@@ -16,15 +16,25 @@ const GENERATE_PERIPHERALS: &[PeripheralType] = &[
     PeripheralType::Canfd,
     PeripheralType::FactoryRegion,
     PeripheralType::FlashCtl,
+    PeripheralType::Fri,
     PeripheralType::Gpio,
     PeripheralType::I2c,
     PeripheralType::Iomux,
+    PeripheralType::KeystoreCtl,
     PeripheralType::Mathacl,
+    PeripheralType::Memcfg,
     PeripheralType::Opa,
+    PeripheralType::Pka,
+    PeripheralType::Shaw,
     PeripheralType::Sysctl,
     PeripheralType::Tim,
     PeripheralType::Trng,
     PeripheralType::Uart,
+    PeripheralType::Unicomm,
+    PeripheralType::UnicommI2cc,
+    PeripheralType::UnicommI2ct,
+    PeripheralType::UnicommSpi,
+    PeripheralType::UnicommUart,
     PeripheralType::Wwdt,
 ];
 
@@ -44,7 +54,7 @@ fn generate_peripheral_imports(
 ) -> TokenStream {
     // Sort the peripherals by type for generation.
     let mut peripheral_types = chip.peripherals.iter().collect::<Vec<_>>();
-    peripheral_types.sort_by_key(|(a, _)| *a);
+    peripheral_types.sort_by_key(|(_, v)| format!("{}", v.ty));
     peripheral_types.dedup_by_key(|(_, v)| v.ty);
 
     peripheral_types
@@ -100,7 +110,7 @@ fn generate_const(peripheral: &Peripheral) -> TokenStream {
         return TokenStream::new();
     };
 
-    if !GENERATE_PERIPHERALS.iter().any(|ty| ty == &peripheral.ty) {
+    if !GENERATE_PERIPHERALS.iter().any(|ty| ty == &peripheral.ty) || peripheral.version.is_none() {
         let comment = format!("Address: {}", address);
         return quote! {
             #[doc = #comment]

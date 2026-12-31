@@ -1,0 +1,66 @@
+block/FRI:
+  description: FLASH_CTRL_REGS.
+  items:
+  - name: FRDCNTL
+    description: Flash Read Control Register.
+    byte_offset: 4096
+    fieldset: FRDCNTL
+  - name: FRD_INTF_CTRL
+    description: Flash Read Interface Control Register.
+    byte_offset: 4108
+    fieldset: FRD_INTF_CTRL
+  - name: DTB_MUXSEL
+    description: Flash Read Interface DTB Mux select.
+    byte_offset: 4112
+    fieldset: DTB_MUXSEL
+  - name: ECC_ENABLE
+    description: ECC Enable.
+    byte_offset: 4352
+    fieldset: ECC_ENABLE
+  - name: FECC_CTRL
+    description: ECC Control.
+    byte_offset: 4356
+    fieldset: FECC_CTRL
+fieldset/DTB_MUXSEL:
+  description: Flash Read Interface DTB Mux select.
+  fields:
+  - name: DTB_MUX_SEL_FRI
+    description: 'DTB Mux Select for Flash read interface signals to be exported out on DTB bus. Based on the MUXSELECT value, corresponding banks'' DTB signals will be exported out. #br#00 - Bank0 #br#01 - Bank1 #br#10 - Bank2 #br#11 - Reserved.'
+    bit_offset: 0
+    bit_size: 2
+fieldset/ECC_ENABLE:
+  description: ECC Enable.
+  fields:
+  - name: ENABLE
+    description: ECC enable. A value of 0xA would enable ECC. Any other value would disable ECC.
+    bit_offset: 0
+    bit_size: 4
+fieldset/FECC_CTRL:
+  description: ECC Control.
+  fields:
+  - name: ECC_TEST_EN
+    description: 'ECC test mode enable. #br#00 ECC test mode disabled #br#01 ECC test mode enabled, one of the 64 data bits is flipped and fed to the redundant ECC logic (on both ECC logic low and ECC logc high blocks). #br#11 ECC test mode enabled, Two of the 64 data bits are flipped and fed to the redundant ECC logic (on both ECC logic low and ECC logc high blocks). #br#10 Reserved.'
+    bit_offset: 0
+    bit_size: 2
+fieldset/FRDCNTL:
+  description: Flash Read Control Register.
+  fields:
+  - name: WS0_MODE
+    description: 'When set, waitstate of the flash will be forced to 0 Waitstate. #br#When this bit is set, RWAIT and TRIMENGRRWAIT values will be ignored.'
+    bit_offset: 0
+    bit_size: 1
+  - name: RWAIT
+    description: 'Random read waitstate #br# #br#These bits indicate how many waitstates are added to a flash read/fetch access. The RWAIT value can be set anywhere from 0 to 0xF. For a flash access, data is returned in RWAIT+1 SYSCLK cycles. #br#Note: The required wait states for each SYSCLK frequency can be found in the device data manual.'
+    bit_offset: 8
+    bit_size: 4
+fieldset/FRD_INTF_CTRL:
+  description: Flash Read Interface Control Register.
+  fields:
+  - name: DATA_CACHE_EN
+    description: 'Data cache enable. #br#0 A value of 0 disables the data cache. #br#1 A value of 1 enables the data cache.'
+    bit_offset: 1
+    bit_size: 1
+  - name: CODE_CACHE_EN
+    description: 'Code cache enable. #br#0 A value of 0 disables the Code cache. #br#1 A value of 1 enables the Code cache.'
+    bit_offset: 2
+    bit_size: 1

@@ -106,6 +106,7 @@ fn generate_family(
             dma_channels: dma_channels.clone(),
             adc_memctl,
             adc_vrsel: adc_vrsel_mapping(&family.adc_vrsel)?,
+            nvic_prio_bits: header.nvic_prio_bits,
         };
 
         for err in verify::verify(&chip, &part_number.name) {
@@ -194,7 +195,7 @@ fn generate_peripherals2(
     static GPIO_PIN: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"(?m)^P(?<bank>[A-Z])\d+").unwrap());
     static DMA_CHANNEL: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"DMA_CH(?<channel>\d+)").unwrap());
+        LazyLock::new(|| Regex::new(r"DMA\d*_CH(?<channel>\d+)").unwrap());
     static USB_EP: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"USBFS(\d+)_EP(\w+)").unwrap());
 
     let mut peripherals = BTreeMap::new();
@@ -490,6 +491,10 @@ fn get_power_domain(
         "PD_ULP_AON" => PowerDomain::Pd0,
         "PD_ULP_AAON" => PowerDomain::Pd1,
         "PD_VRTC_AON" => PowerDomain::Backup,
+        // MSPM33 power domain strings (e.g. PD0_ULP_AON_MCLKBY4, PD1_ULP_AAON_MCLK, " PD_VRTC_AON")
+        s if s.trim() == "PD_VRTC_AON" => PowerDomain::Backup,
+        s if s.trim().starts_with("PD0_") => PowerDomain::Pd0,
+        s if s.trim().starts_with("PD1_") => PowerDomain::Pd1,
         _ => anyhow::bail!("{chip_name}: Unknown power domain value: {}", power_domain),
     };
 
@@ -505,22 +510,70 @@ fn generate_missing(
     static GPIO_PIN: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"(?m)^P(?<bank>[A-Z])\d+").unwrap());
 
-    let version = PERIMAP
-        .get(&format!("{}:{}", chip_name, PeripheralType::Dma))
-        .map(|s| s.to_string());
-    peripherals.insert(
-        "DMA".to_string(),
-        Peripheral {
-            name: "DMA".to_string(),
-            ty: PeripheralType::Dma,
-            version,
-            address: Some(0x4042A000),
-            // DMA always lives in PD1
-            power_domain: PowerDomain::Pd1,
-            pins: vec![],
-            sys_fentries: None,
-        },
-    );
+    if !peripherals.contains_key("DMA0") {
+        let version = PERIMAP
+            .get(&format!("{}:{}", chip_name, PeripheralType::Dma))
+            .map(|s| s.to_string());
+        peripherals.insert(
+            "DMA".to_string(),
+            Peripheral {
+                name: "DMA".to_string(),
+                ty: PeripheralType::Dma,
+                version,
+                address: Some(0x4042A000),
+                // DMA always lives in PD1
+                power_domain: PowerDomain::Pd1,
+                pins: vec![],
+                sys_fentries: None,
+            },
+        );
+    }
+
+    // MSPM33 UNICOMM instances expose protocol-specific register blocks (`UC*_UART`, `UC*_SPI`,
+    // `UC*_I2CC`, `UC*_I2CT`) in the SDK header alongside the `UC*` GPRCM/IPMODE block.
+    if chip_name.starts_with("mspm33") {
+        let unicomm_parents: Vec<(String, PowerDomain)> = peripherals
+            .values()
+            .filter(|p| p.ty == PeripheralType::Unicomm)
+            .map(|p| (p.name.clone(), p.power_domain))
+            .collect();
+        for (parent_name, power_domain) in unicomm_parents {
+            let parent_sysconfig = sysconfig
+                .peripherals
+                .values()
+                .find(|p| p.name == parent_name);
+
+            for (suffix, ty, fentries_attr) in [
+                ("_UART", PeripheralType::UnicommUart, "SYS_UART_FENTRIES"),
+                ("_SPI", PeripheralType::UnicommSpi, "SYS_SPI_FENTRIES"),
+                ("_I2CC", PeripheralType::UnicommI2cc, "SYS_I2CC_FENTRIES"),
+                ("_I2CT", PeripheralType::UnicommI2ct, "SYS_I2CT_FENTRIES"),
+            ] {
+                let sub_name = format!("{parent_name}{suffix}");
+                if let Some(&address) = header.peripheral_addresses.get(&sub_name) {
+                    let version = PERIMAP
+                        .get(&format!("{chip_name}:{ty}"))
+                        .map(|s| s.to_string());
+                    let sys_fentries = parent_sysconfig
+                        .and_then(|p| p.attributes.get(fentries_attr))
+                        .and_then(|v| v.as_str())
+                        .and_then(|s| s.parse::<usize>().ok());
+                    peripherals.insert(
+                        sub_name.clone(),
+                        Peripheral {
+                            name: sub_name,
+                            ty,
+                            version,
+                            address: Some(address),
+                            power_domain,
+                            pins: vec![],
+                            sys_fentries,
+                        },
+                    );
+                }
+            }
+        }
+    }
 
     // FACTORYREGION is not described in sysconfig, but every SDK header defines its address.
     let version = PERIMAP
@@ -618,11 +671,15 @@ const PERIPHERAL_PREFIXES: &[(&str, PeripheralType)] = &[
     ("CRC", PeripheralType::Crc),
     ("DAC", PeripheralType::Dac),
     ("DEBUGSS", PeripheralType::Debugss),
+    ("DFTSS", PeripheralType::Dftss),
     ("DMA", PeripheralType::Dma),
+    ("EAM", PeripheralType::Eam),
     ("EVENT", PeripheralType::Event),
     ("FLASHCTL", PeripheralType::FlashCtl),
+    ("FRI", PeripheralType::Fri),
     ("GPAMP", PeripheralType::GpAmp),
     ("GPIO", PeripheralType::Gpio),
+    ("GSC", PeripheralType::Gsc),
     ("I2C", PeripheralType::I2c),
     ("I2S", PeripheralType::I2s),
     ("IOMUX", PeripheralType::Iomux),
@@ -631,9 +688,13 @@ const PERIPHERAL_PREFIXES: &[(&str, PeripheralType)] = &[
     ("LCD", PeripheralType::Lcd),
     ("LFSS", PeripheralType::Lfss),
     ("MATHACL", PeripheralType::Mathacl),
+    ("MEMCFG", PeripheralType::Memcfg),
     ("NPU", PeripheralType::Npu),
     ("OPA", PeripheralType::Opa),
+    ("PKA", PeripheralType::Pka),
+    ("QSPI", PeripheralType::Qspi),
     ("RTC", PeripheralType::Rtc),
+    ("SHAW", PeripheralType::Shaw),
     ("SPG", PeripheralType::Spgss),
     ("SPI", PeripheralType::Spi),
     ("SYSCTL", PeripheralType::Sysctl),
@@ -692,6 +753,16 @@ fn get_peripheral_addresses(
     let address = header
         .peripheral_addresses
         .get(name.as_ref())
+        .or_else(|| {
+            // MSPM33 ADC instances are named `ADCx_ADC_LITE_REGS` in the SDK header.
+            if name.starts_with("ADC") {
+                header
+                    .peripheral_addresses
+                    .get(&format!("{name}_ADC_LITE_REGS"))
+            } else {
+                None
+            }
+        })
         .copied()
         .context(format!(
             "{chip_name}: Could not resolve address for peripheral: {name}"
@@ -778,19 +849,20 @@ fn generate_irqs(
 
 fn generate_dma_channels(sysconfig: &SysconfigFile) -> anyhow::Result<BTreeMap<u32, DmaChannel>> {
     static PATTERN: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"DMA_CH(?<channel>\d+)").unwrap());
+        LazyLock::new(|| Regex::new(r"^DMA(?<inst>\d*)_CH(?<channel>\d+)$").unwrap());
 
     let mut channels = BTreeMap::new();
 
     for channel in sysconfig
         .peripherals
         .values()
-        .filter(|p| p.name.starts_with("DMA_CH"))
+        .filter(|p| PATTERN.is_match(&p.name))
     {
         let name = &channel.name;
         let captures = PATTERN.captures(name).unwrap();
-        let channel_number = captures["channel"]
-            .parse::<u32>()
+        let inst_str = captures.name("inst").map(|m| m.as_str()).unwrap_or("");
+        let hw_channel = captures["channel"]
+            .parse::<u8>()
             .context("Could not parse DMA channel number")?;
         let full = channel
             .attributes
@@ -801,13 +873,35 @@ fn generate_dma_channels(sysconfig: &SysconfigFile) -> anyhow::Result<BTreeMap<u
             .as_bool()
             .context(format!("{name} full_channel attribute is not a bool"))?;
 
-        channels.insert(channel_number, DmaChannel { full });
+        let (key, dma, channel_field) = if inst_str.is_empty() {
+            (hw_channel as u32, None, None)
+        } else {
+            let dma_inst = inst_str.parse::<u8>().context(format!(
+                "{name}: invalid DMA controller instance '{inst_str}'"
+            ))?;
+            // Keep a collision-free deterministic map key while storing real `(dma, channel)`.
+            let key = (dma_inst as u32) * 16 + hw_channel as u32;
+            (key, Some(dma_inst), Some(hw_channel))
+        };
+
+        channels.insert(
+            key,
+            DmaChannel {
+                dma,
+                channel: channel_field,
+                full,
+            },
+        );
     }
 
     Ok(channels)
 }
 
 fn generate_adc_memctl_dim(chip_name: &str, sysconfig: &SysconfigFile) -> anyhow::Result<u8> {
+    if chip_name.starts_with("mspm33") {
+        return Ok(0);
+    }
+
     // We parse the SYS_ADC_MEMCTL_DIM attribute in the ADC peripherals.
     // Because we use the same adc pac for all ADC instances, we check if all existing MEMCTL_DIM
     // attributes are equal.
